@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-11-30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-11-30</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：0</span><span class="stat">推荐论文：0</span><span class="stat">新论文：0</span><span class="stat">仓库：6</span><span class="stat">新仓库：3</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li><strong>零新增的直接原因是采集降级，不是方向停滞。</strong> 失败的 3 条查询正好覆盖 S 级两条主线（SLAM/学习+几何优化、4D 重建）与 A 级 A 主线（具身导航/空间推理/机器人世界模型）；唯一成功的那条返回 7 篇旧论文（<code>papers_seen_filtered=7</code>），未产出任何 <code>is_new=true</code> 条目。因此今天<strong>不能</strong>得出「S/A 没有新工作」的结论，只能得出「本轮没看到」。</li>
+<li><strong>重点转向仓库，而仓库也基本是 GNSS 噪声。</strong> 6 个候选里 5 个属 C 级 GNSS，新增 3 个（<code>gnss-trust-lt</code>、<code>gps-test-watch</code>、<code>geoveil-cn0</code>）全部 C 级；按「C 级仅在直接关系几何/融合/可靠性时纳入」的规则，只有 2 个值得写：<code>geoveil-cn0</code>（观测质量评分与干扰/欺骗检测）与 <code>gnss-trust-lt</code>（可信度时空分布），第 3 个是手表端 GPSTest 的重新打包，非研究产出。</li>
+<li><strong><code>geoveil-cn0</code> 是今天唯一可直接上手的东西</strong>：Rust 核心 + Python API，<code>pip install geoveil-cn0</code> 有预编译 wheel（Linux x86_64/ARM、Windows、macOS），单站 24 h RINEX 处理 0.14–2.6 s，输出 0–100 质量分与三类检测标志，可当作「观测进因子图之前先打分」的门控工具。</li>
+<li><strong>但它没有可引用的检测指标</strong>：README 未给 jamming/spoofing/interference 三类检测器的 recall/precision，也没有第三方复现；「已在 ROMPOS 生产使用」是作者自述。质量分是 5 个分量的加权复合值，权重与量纲未公开，<strong>不能当作标定过的可靠性概率</strong>。</li>
+<li><strong>采集链路连续第 4 天降级</strong>：11-27 GitHub 7/8 失败、11-28 arXiv 3/4 + GitHub 4/8 失败、11-29 arXiv 2/4 + GitHub 2/8 失败、今天 arXiv 3/4 + GitHub 7/8 失败（403，未认证 IP <code>60.82.116.57</code> 配额用尽）。本次未改任何调度或配置，仅记录。</li>
+<li><strong>医疗过滤</strong>：今日 <code>papers=[]</code>，没有任何论文条目进入候选，因此<strong>0 篇因医疗/生物医学方向被排除</strong>；仓库侧 3 个新增也与医疗无关。</li>
+<li><strong>媒体生成</strong>：无 S/A 论文，<code>media.json</code> 为空（0 张图），未调用图表裁切；网页为纯文字版。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2></div>
+  <div class="grid"><p class="muted">今日无新增论文：7 篇候选均已在近期日报展示，按去重规则过滤；今日重点见下方仓库/项目与简报。</p></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/ricklou2/gps-test-watch">ricklou2/gps-test-watch</a></strong><div>GNSS/GPS test app for Wear OS watches; based on barbeau/gpstest v3.10.6 (Apache-2.0)</div></div>
+  <div><div class="meta">新项目 · Kotlin · ★ 0 · 更新 2026-11-29 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/ismayil-sultanli/gnss-trust-lt">ismayil-sultanli/gnss-trust-lt</a></strong></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-11-30 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/miluta7/geoveil-cn0">miluta7/geoveil-cn0</a></strong><div>GNSS signal quality analysis library — CN0 scoring, jamming/spoofing/interference detection, multi-constellation support. Rust core, Python API.</div></div>
+  <div><div class="meta">新项目 · Rust · ★ 5 · 更新 2026-11-29 · score 2 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：geospatial, gnss, gps, jamming-detection, pyo3</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/rsasaki0109/lidar_slam">rsasaki0109/lidar_slam</a></strong><div>3D LiDAR SLAM for pointcloud-map authoring, benchmarking, and Autoware-compatible map workflows.</div></div>
+  <div><div class="meta">Python · ★ 1027 · 更新 2026-11-29 · score 15 · B-层 · Traditional LiDAR/Visual SLAM</div><div class="meta">Topics：autoware, gnss, lidar, lidar-slam, loop-closure</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/adswill/OnAir">adswill/OnAir</a></strong><div>Free, open-source SDR receiver for macOS, Windows, Linux and Android, with 330+ modes: digital TV (DVB-T/T2/C/S2, ATSC 1.0/3.0, ISDB-T, DTMB), DAB+, FM/RDS, DRM, ADS-B, ACARS, AIS, weather satellites, GNSS, FT8 and ham modes, DMR/P25/TETRA…</div></div>
+  <div><div class="meta">C++ · ★ 1197 · 更新 2026-11-29 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：ads-b, amateur-radio, atsc, dab, digital-tv</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/kermarrecg/gnss-live">kermarrecg/gnss-live</a></strong></div>
+  <div><div class="meta">HTML · ★ 0 · 更新 2026-11-30 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div></div>
+  
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

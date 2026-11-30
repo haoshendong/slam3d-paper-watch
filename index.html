@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
-  <title>Daily Paper Reader 2026-11-29</title>
+  <title>Daily Paper Reader 2026-11-30</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -12,65 +12,30 @@
 </head>
 <body>
 <a class="skip-link" href="#content">跳到内容</a>
-<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-11-29/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-11-30/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
 <main class="wrap" id="content">
 
 <section class="hero">
   <div class="hero-copy">
-    <div class="meta">静态网页 · 2026-11-29</div>
+    <div class="meta">静态网页 · 2026-11-30</div>
     <h1>可靠状态估计与空间智能每日论文阅读</h1>
     <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
-    <div class="links"><a class="btn" href="daily/2026-11-29/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
+    <div class="links"><a class="btn" href="daily/2026-11-30/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
   </div>
-  <div class="stats"><span class="stat">候选论文：3</span><span class="stat">推荐论文：3</span><span class="stat">新论文：3</span><span class="stat">仓库：10</span><span class="stat">新仓库：2</span></div>
+  <div class="stats"><span class="stat">候选论文：0</span><span class="stat">推荐论文：0</span><span class="stat">新论文：0</span><span class="stat">仓库：6</span><span class="stat">新仓库：3</span></div>
 </section>
 <section class="section brief"><h2>今日概览</h2><ul>
-<li><strong>今天的三篇是同一件事的三个切面：把「读多少」变成可计算的设计变量。</strong> Detectability 场在<strong>取图前</strong>用几何预判「这次观测值不值得采」；DuCo 在<strong>层间</strong>复用上一层的注意力与 value 聚类，只补未观测部分；LinearVGGT 在<strong>帧间</strong>用固定状态扛历史、只精确读少数几帧。三者都不靠换更大的模型，而靠改「读什么、读多少」。</li>
-<li><strong>数字最硬的是 LinearVGGT</strong>：1024 帧流上每帧 <strong>25–28 ms</strong>，StreamVGGT 同期从 68 ms 涨到 586 ms 并在 445 帧 OOM；蒸馏只用 <strong>59 GPU 小时 / 1.2M 帧</strong>（教师从 VGGT 学习的 9% / 31%），7-Scenes 平均精度误差 <strong>0.066 vs 教师 0.129</strong>。</li>
-<li><strong>DuCo 的价值在「免训练可插」</strong>：VGGT 千帧 AUC@30 <strong>74.12 vs 74.08</strong>、加速 <strong>5.26×</strong>，而 SparseVGGT / SAF3R 在千帧上直接 OOM；但显存从 45.29 涨到 <strong>53.74 GiB</strong>，精度在 ETH3D / NRGBD 稀疏视角上掉 3–6 个 AUC@3 点。</li>
-<li><strong>Detectability 场最值得学的是协议而不是模型</strong>：增益只有 <strong>+2.0 / +2.2 个百分点</strong>（稀疏物体）、<strong>+1.8</strong>（室内稀疏），但作者预注册判据、按物体/房间聚类、把置换与换秩安慰剂写进主表，并主动写明「换成 Harris 路标后优势消失」。</li>
-<li><strong>重复过滤</strong>：<code>papers_seen_filtered=12</code>，12 篇历史论文被过滤，未把旧论文当「跟踪/更新」复述。</li>
-<li><strong>医疗过滤</strong>：三篇均属 cs.CV 的几何重建 / 位姿估计，标题、摘要、正文与类别无任何医疗、生物医学或临床命中，本批<strong>未剔除任何条目</strong>。</li>
-<li><strong>采集侧降级（必读）</strong>：4 条 arXiv 查询中 2 条失败（1 条读超时、1 条 HTTP 429），8 条 GitHub 查询中 2 条 403 限流失败。A/A-/C 的「零新增」是采集结果，不是方向停滞。</li>
+<li><strong>零新增的直接原因是采集降级，不是方向停滞。</strong> 失败的 3 条查询正好覆盖 S 级两条主线（SLAM/学习+几何优化、4D 重建）与 A 级 A 主线（具身导航/空间推理/机器人世界模型）；唯一成功的那条返回 7 篇旧论文（<code>papers_seen_filtered=7</code>），未产出任何 <code>is_new=true</code> 条目。因此今天<strong>不能</strong>得出「S/A 没有新工作」的结论，只能得出「本轮没看到」。</li>
+<li><strong>重点转向仓库，而仓库也基本是 GNSS 噪声。</strong> 6 个候选里 5 个属 C 级 GNSS，新增 3 个（<code>gnss-trust-lt</code>、<code>gps-test-watch</code>、<code>geoveil-cn0</code>）全部 C 级；按「C 级仅在直接关系几何/融合/可靠性时纳入」的规则，只有 2 个值得写：<code>geoveil-cn0</code>（观测质量评分与干扰/欺骗检测）与 <code>gnss-trust-lt</code>（可信度时空分布），第 3 个是手表端 GPSTest 的重新打包，非研究产出。</li>
+<li><strong><code>geoveil-cn0</code> 是今天唯一可直接上手的东西</strong>：Rust 核心 + Python API，<code>pip install geoveil-cn0</code> 有预编译 wheel（Linux x86_64/ARM、Windows、macOS），单站 24 h RINEX 处理 0.14–2.6 s，输出 0–100 质量分与三类检测标志，可当作「观测进因子图之前先打分」的门控工具。</li>
+<li><strong>但它没有可引用的检测指标</strong>：README 未给 jamming/spoofing/interference 三类检测器的 recall/precision，也没有第三方复现；「已在 ROMPOS 生产使用」是作者自述。质量分是 5 个分量的加权复合值，权重与量纲未公开，<strong>不能当作标定过的可靠性概率</strong>。</li>
+<li><strong>采集链路连续第 4 天降级</strong>：11-27 GitHub 7/8 失败、11-28 arXiv 3/4 + GitHub 4/8 失败、11-29 arXiv 2/4 + GitHub 2/8 失败、今天 arXiv 3/4 + GitHub 7/8 失败（403，未认证 IP <code>60.82.116.57</code> 配额用尽）。本次未改任何调度或配置，仅记录。</li>
+<li><strong>医疗过滤</strong>：今日 <code>papers=[]</code>，没有任何论文条目进入候选，因此<strong>0 篇因医疗/生物医学方向被排除</strong>；仓库侧 3 个新增也与医疗无关。</li>
+<li><strong>媒体生成</strong>：无 S/A 论文，<code>media.json</code> 为空（0 张图），未调用图表裁切；网页为纯文字版。</li>
 </ul></section>
 <section class="section" id="papers">
-  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">今日推荐 3 篇论文。</p></div>
-  <div class="grid"><article class="card">
-  <a class="thumb" href="papers/arxiv-2611.34139/index.html"><img src="assets/media/2026-11-29/arxiv-2611.34139/fig-001.webp" alt="An Image Detectability Field as a Viewpoint Utility for 2D-3D Localization in Sparse Maps" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.34139/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">图像可检测性场：稀疏地图 2D–3D 定位的视角效用</span><span class="lang lang-en lang-inline" data-lang="en">An Image Detectability Field as a Viewpoint Utility for 2D-3D Localization in Sparse Maps</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-25 · score 14 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Han Sun, Jun Li, Christy Jie Liang</div>
-  <span class="score">评分 14/10</span>
-  <div class="tags"><span class="tag">稀疏地图</span><span class="tag">2D-3D 定位</span><span class="tag">视角选择</span><span class="tag">可检测性场</span><span class="tag">几何先验</span><span class="tag">可定位性</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：只读几何时，「哪里会被 2D 检测器看到」是一个可学的、比点数与 Harris-3D 更贴合稀疏地图定位成功的视角效用，但增益很小、只在稀疏地图成立，且离不开它自己那套路标选择。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">2D–3D 定位是相机把图像关键点与三维地图点匹配后估计自身位姿。手持或机载相机在拍照前往往可以小幅移动，因此可以先挑视角再取图。本文问一个很窄的问题：当规划器只读地图的几何（点集 + 用于判可见的深度），一个训练好的「图像可检测性场」（DetField，由局部曲率不变量预测 SuperPoint 会在该表面点触发的概率）是否是一个有用的视角效用函数。作者不改 DetField 的权重，定位器固定为 SuperPo…</p><p class="lang lang-en lang-block" data-lang="en">In 2D-3D localization, a camera estimates its pose by matching an image to a 3D map. A camera held in a hand or mounted on a robot can often choose its viewpoint before it takes the image. In this work, we ask…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.34139">abs</a><a href="https://arxiv.org/pdf/2611.34139">PDF</a><a href="papers/arxiv-2611.34139/index.html">完整单篇海报</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="papers/arxiv-2611.34608/index.html"><img src="assets/media/2026-11-29/arxiv-2611.34608/fig-001.webp" alt="DuCo: Exploiting Dual Cross-Layer Consistency for Sparse Geometric Attention" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.34608/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">DuCo：利用双层跨层一致性做稀疏几何注意力</span><span class="lang lang-en lang-inline" data-lang="en">DuCo: Exploiting Dual Cross-Layer Consistency for Sparse Geometric Attention</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-25 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Liangyu Xiang, Junyu Gao, Xiaofeng Wang, Changsheng Xu</div>
-  <span class="score">评分 11/10</span>
-  <div class="tags"><span class="tag">VGGT</span><span class="tag">稀疏注意力</span><span class="tag">免训练加速</span><span class="tag">跨层一致性</span><span class="tag">value 聚类</span><span class="tag">长序列</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：DuCo 认为「哪条注意力重要」和「这些 value 是否彼此冗余」应该一起决策，而且相邻层已经把答案算过一遍——于是把历史概率与历史 value 聚类当作先验，只补未观测部分，免训练地把全局注意力稀疏到 10%，长序列上稳定加速 5 倍左右。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉几何基础模型（VGGT、π³、VGGT-Ω）靠稠密全局注意力捕获跨视角几何，代价是随 token 数二次增长。现有稀疏注意力主要按注意力概率挑条目，且逐层独立构造掩码，既忽略 value 表示的冗余，也没有利用层间可复用的信息。作者在 VGGT 上量化出两种跨层一致性：相邻层的注意力概率分布高度相似（top-20% 条目重合度高），而 value 聚类指派的变化是局部的（相邻全局层平均局部迁移率 70.78%）…</p><p class="lang lang-en lang-block" data-lang="en">Dense global attention is crucial for capturing cross-view geometry in visual geometry foundation models, yet its quadratic complexity limits efficient inference on long image sequences. Existing sparse attent…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.34608">abs</a><a href="https://arxiv.org/pdf/2611.34608">PDF</a><a href="papers/arxiv-2611.34608/index.html">完整单篇海报</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="papers/arxiv-2611.33650/index.html"><img src="assets/media/2026-11-29/arxiv-2611.33650/fig-001.webp" alt="Linear-Time Online Visual Geometry Transformer with Hybrid Architecture" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.33650/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">LinearVGGT：线性时间的在线视觉几何 Transformer</span><span class="lang lang-en lang-inline" data-lang="en">Linear-Time Online Visual Geometry Transformer with Hybrid Architecture</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-25 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Haoyu Kang, Pingzhi Li, Ruichen Zhang, Tianlong Chen</div>
-  <span class="score">评分 11/10</span>
-  <div class="tags"><span class="tag">流式重建</span><span class="tag">VGGT</span><span class="tag">Mamba2</span><span class="tag">稀疏注意力</span><span class="tag">蒸馏</span><span class="tag">实时推理</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：流式几何重建不必对整段历史做精确注意力——一个固定大小的 Mamba2 状态加少数几帧由 register 选出的「关键过去」就够，而且用三阶段蒸馏就能把这种混合结构从现有教师模型里&#x27;炼&#x27;出来，成本只有重训的 9%。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">VGGT、π³ 这类 Transformer 能从多视角直接预测相机、深度与点图，但全局注意力随 token 数二次增长；StreamVGGT 把全局注意力改成因果并缓存全部历史 token，于是单帧计算量仍随流长度线性增长、总计算二次增长；CUT3R、TTT3R 用固定大小状态换常数成本，却会逐渐遗忘早期几何。LinearVGGT 蒸馏自 StreamVGGT，把每四个全局层中的三个换成 Mamba2、剩下一个换…</p><p class="lang lang-en lang-block" data-lang="en">Transformer-based 3D reconstruction models such as VGGT and $π^3$ predict cameras, depth and point maps directly from many input views. Causal attention models such as StreamVGGT extend them to online video bu…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.33650">abs</a><a href="https://arxiv.org/pdf/2611.33650">PDF</a><a href="papers/arxiv-2611.33650/index.html">完整单篇海报</a></div>
-</article></div>
+  <div class="section-head"><h2>分层重点论文</h2></div>
+  <div class="grid"><p class="muted">今日无新增论文：7 篇候选均已在近期日报展示，按去重规则过滤；今日重点见下方仓库/项目与简报。</p></div>
 </section>
 <section class="section" id="repos">
   <div class="section-head">
@@ -78,45 +43,30 @@
     <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
   </div>
   <div class="repo-list"><div class="repo">
-  <div><strong><a href="https://github.com/bestzbf/mvmc-project">bestzbf/mvmc-project</a></strong><div>MVMC project page with interactive 4D reconstruction, comparisons, and benchmarks</div></div>
-  <div><div class="meta">新项目 · JavaScript · ★ 0 · 更新 2026-11-27 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+  <div><strong><a href="https://github.com/ricklou2/gps-test-watch">ricklou2/gps-test-watch</a></strong><div>GNSS/GPS test app for Wear OS watches; based on barbeau/gpstest v3.10.6 (Apache-2.0)</div></div>
+  <div><div class="meta">新项目 · Kotlin · ★ 0 · 更新 2026-11-29 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/starain2167/rethinking-3dgs">starain2167/rethinking-3dgs</a></strong><div>Project page and benchmark results for Rethinking 3DGS for Degraded Inputs in the Era of Foundation Models.</div></div>
-  <div><div class="meta">新项目 · HTML · ★ 1 · 更新 2026-11-28 · score 6 · B层 · Neural Rendering / 3DGS / NeRF</div><div class="meta">Topics：benchmark, computer-vision, gaussian-splatting</div></div>
+  <div><strong><a href="https://github.com/ismayil-sultanli/gnss-trust-lt">ismayil-sultanli/gnss-trust-lt</a></strong></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-11-30 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
-  <div><div class="meta">Python · ★ 0 · 更新 2026-11-28 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+  <div><strong><a href="https://github.com/miluta7/geoveil-cn0">miluta7/geoveil-cn0</a></strong><div>GNSS signal quality analysis library — CN0 scoring, jamming/spoofing/interference detection, multi-constellation support. Rust core, Python API.</div></div>
+  <div><div class="meta">新项目 · Rust · ★ 5 · 更新 2026-11-29 · score 2 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：geospatial, gnss, gps, jamming-detection, pyo3</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/LiyingCV/liyingcv.github.io">LiyingCV/liyingcv.github.io</a></strong><div>Liying Yang — Research in 3D/4D reconstruction and generation.</div></div>
-  <div><div class="meta">HTML · ★ 0 · 更新 2026-11-27 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+  <div><strong><a href="https://github.com/rsasaki0109/lidar_slam">rsasaki0109/lidar_slam</a></strong><div>3D LiDAR SLAM for pointcloud-map authoring, benchmarking, and Autoware-compatible map workflows.</div></div>
+  <div><div class="meta">Python · ★ 1027 · 更新 2026-11-29 · score 15 · B-层 · Traditional LiDAR/Visual SLAM</div><div class="meta">Topics：autoware, gnss, lidar, lidar-slam, loop-closure</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/WikiGenius/nerf-lab">WikiGenius/nerf-lab</a></strong><div>Learning lab for camera geometry, neural density mapping, and opacity/depth rendering with known poses.</div></div>
-  <div><div class="meta">Jupyter Notebook · ★ 0 · 更新 2026-11-24 · score 11 · B层 · Neural Rendering / 3DGS / NeRF</div><div class="meta">Topics：3d-perception, active-perception, computer-vision, jupyter-notebook, nerf</div></div>
+  <div><strong><a href="https://github.com/adswill/OnAir">adswill/OnAir</a></strong><div>Free, open-source SDR receiver for macOS, Windows, Linux and Android, with 330+ modes: digital TV (DVB-T/T2/C/S2, ATSC 1.0/3.0, ISDB-T, DTMB), DAB+, FM/RDS, DRM, ADS-B, ACARS, AIS, weather satellites, GNSS, FT8 and ham modes, DMR/P25/TETRA…</div></div>
+  <div><div class="meta">C++ · ★ 1197 · 更新 2026-11-29 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：ads-b, amateur-radio, atsc, dab, digital-tv</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/3D-Vision-World/All-3R-SLAM-in-this-Repo">3D-Vision-World/All-3R-SLAM-in-this-Repo</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
-  <div><div class="meta">★ 296 · 更新 2026-11-28 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
-</div>
-<div class="repo">
-  <div><strong><a href="https://github.com/bestzbf/mvmc">bestzbf/mvmc</a></strong><div>mvmc: multi-camera 4D reconstruction, scene flow and 3D tracking from synchronized RGB</div></div>
-  <div><div class="meta">Python · ★ 0 · 更新 2026-11-27 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
-</div>
-<div class="repo">
-  <div><strong><a href="https://github.com/chang-xinhai/Awesome-Embodied-3DV">chang-xinhai/Awesome-Embodied-3DV</a></strong><div>A curated map of 3D/4D perception, reconstruction, generation, simulation-ready assets, and world models for embodied AI.</div></div>
-  <div><div class="meta">Python · ★ 17 · 更新 2026-11-28 · score 6 · A层 · Robotic Foundation Models / VLA</div><div class="meta">Topics：3d-generation, 3d-reconstruction, 3d-vision, awesome-list, computer-vision</div></div>
+  <div><strong><a href="https://github.com/kermarrecg/gnss-live">kermarrecg/gnss-live</a></strong></div>
+  <div><div class="meta">HTML · ★ 0 · 更新 2026-11-30 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
 </div></div>
-  <details class="repo-more"><summary>还有 2 个候选仓库</summary><div class="repo-list repo-list-muted"><div class="repo">
-  <div><strong><a href="https://github.com/yyfz/Pi4">yyfz/Pi4</a></strong><div>π^4: A Foundation Model for 4D Scene Geometry and Motion</div></div>
-  <div><div class="meta">Python · ★ 512 · 更新 2026-11-27 · score 4</div></div>
-</div>
-<div class="repo">
-  <div><strong><a href="https://github.com/Jingong-Chen/Any3R">Jingong-Chen/Any3R</a></strong><div>Any3R: Feedforward 3D Reconstruction from Any Camera Type — pinhole, fisheye beyond 180°, 360° panoramas, or any mix, in one forward pass</div></div>
-  <div><div class="meta">Python · ★ 76 · 更新 2026-11-27 · score 2</div><div class="meta">Topics：3d-reconstruction, camera-pose-estimation, computer-vision, depth-estimation, feed-forward</div></div>
-</div></div></details>
+  
 </section>
 
 <footer>静态站点 · 每日自动生成</footer>
