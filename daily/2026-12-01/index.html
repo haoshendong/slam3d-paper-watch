@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-01</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：6</span><span class="stat">推荐论文：5</span><span class="stat">新论文：6</span><span class="stat">仓库：5</span><span class="stat">新仓库：2</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li><strong>五篇论文回答的是同一个问题，只是层次不同。</strong> UniFoS 与 Jojo4D 都回到了 bundle adjustment：前者用不需要真值相机的鲁棒 BA 修相机、修极线几何，后者用两遍紧核 BA 同时修内参、位姿与自由 3D 点。FlowSurf4D 把「帧间对应」做成显式可微的流场，让时间约束回流到几何优化。RevolveVLN 把「几何状态随观测演化」用在导航记忆上。GeomSat 则把采集几何（视角、GSD、太阳角）条件化进几何头。</li>
+<li><strong>最硬的两个数字</strong>：Jojo4D 把 7 数据集平均相机旋转误差从 0.66° 降到 0.36°、点云 F1@22cm 从 65.9% 提到 80.9%；UniFoS 在合成数据上把源视图 EPE 从 8.23 px（去掉细化模块）压到 1.86 px，2K 下 30 FPS / 15 FPS。</li>
+<li><strong>代价同样清楚，而且都不是实时</strong>：Jojo4D 150 帧 8 相机 77.1 分钟、FlowSurf4D 单帧 43 分钟；UniFoS 是唯一实时的，但无标定分支 TensorRT 下要 59 ms（2K 15 FPS），作者自承单卡做不到完全实时。</li>
+<li><strong>A 级今天没有新增论文，但 RevolveVLN 承担了 A 级的桥接角色</strong>：它在采集侧被归到 S 级（几何基础模型为主线），实际贡献是具身导航/空间推理，所以放在「A 级桥接」里读更合适。</li>
+<li><strong>医疗过滤</strong>：候选里 <code>CryoDINO</code>（2611.35228，冷冻电镜断层成像、细胞亚结构、结构生物学）按规则排除，未写入推荐、翻译与媒体。</li>
+<li><strong>采集连续第 5 天降级</strong>：arXiv 4 条查询 3 条 429（SLAM/学习+几何优化、4D 重建、具身导航+GNSS 三组全部失败），GitHub 8 条查询 7 条 403（未认证 IP <code>60.82.116.57</code> 配额用尽）。因此 A/A-/B/B-/C 的零新增是<strong>采集下限</strong>，不能读作方向停滞。</li>
+<li><strong>媒体</strong>：PaperCropper 依赖不可用（本机缺 torch / numpy / doclayout-yolo），自动回退到 arXiv 官方 HTML 原图；5 篇各 6 张（FlowSurf4D 手工重排为 3 张主图），逐张检查均值/标准差，无全黑、全白或纯掩码图。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 6 篇候选中按 S/A 层级与评分推荐前 5 篇；靠后候选不在网页中展开。</p></div>
+  <div class="grid"><article class="card">
+  <a class="thumb" href="../../papers/arxiv-2611.37087/index.html"><img src="../../assets/media/2026-12-01/arxiv-2611.37087/fig-001.webp" alt="UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2611.37087/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">UniFoS：把 3D 基础模型先验与双目几何统一起来，做 2K 实时人体高斯泼溅</span><span class="lang lang-en lang-inline" data-lang="en">UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-27 · score 19 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Shunyuan Zheng, Boyao Zhou, Chenyang Wang, Kunyi Xie</div>
+  <span class="score">评分 19/10</span>
+  <div class="tags"><span class="tag">3D 基础模型</span><span class="tag">高斯泼溅</span><span class="tag">双目细化</span><span class="tag">相机自校正</span><span class="tag">bundle adjustment</span><span class="tag">实时渲染</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把 3D 基础模型当成「粗几何初始化器」、把双目迭代细化当成「几何纠正器」，两者串起来后，人体高斯泼溅在无深度监督、无相机标定两种设置下都能 2K 实时；代价是无标定分支的单卡延迟翻倍（TensorRT 29 ms → 59 ms），几何增益主要落在 EPE 与弱纹理/遮挡区。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">人体新视角合成的三个要求互相牵制：几何保真、跨视角一致、渲染效率。前馈高斯泼溅靠单次网络推理绕开逐场景优化，但现有基于双目立体匹配的做法高度依赖精确标定，在被遮挡或弱纹理区域明显退化。3D 基础模型（如 DUSt3R、VGGT、Depth Anything 3）能给出全局一致的粗几何并支持无位姿重建，可它们的深度普遍偏平滑、跨视角细节不一致，预测相机也不满足严格的极线约束。作者提出 UniFoS：先用冻结的 3D…</p><p class="lang lang-en lang-block" data-lang="en">Human novel view synthesis places coupled demands on geometric fidelity, cross-view consistency, and rendering efficiency. Feed-forward Gaussian Splatting has shown strong potential for this task by avoiding p…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.37087">abs</a><a href="https://arxiv.org/pdf/2611.37087">PDF</a><a href="../../papers/arxiv-2611.37087/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2611.37946/index.html"><img src="../../assets/media/2026-12-01/arxiv-2611.37946/fig-001.webp" alt="Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2611.37946/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Jojo4D：动态场景里 bundle adjustment 的反击——两台未标定相机也能重建 4D</span><span class="lang lang-en lang-inline" data-lang="en">Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-28 · score 14 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Johannes Weidenfeller, Frano Rajič, Dante Boeri, Sergey Prokudin</div>
+  <span class="score">评分 14/10</span>
+  <div class="tags"><span class="tag">bundle adjustment</span><span class="tag">动态场景</span><span class="tag">无标定多相机</span><span class="tag">鲁棒优化</span><span class="tag">稠密匹配</span><span class="tag">4D 重建</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「前馈预测」降级为初始化、把「稠密匹配 + 严格鲁棒核 + 自由 3D 点」升级为主力，动态多相机重建的相机与几何精度同时抬起来；代价是离线、每步 5–31 s，且依赖同步采集。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从少量相机做 4D 重建，是动态场景空间测量与机器人交互的基础。相机可能是静止的、运动的或混合的，标定也可能未知，因此必须在同一坐标系里联合恢复相机参数与随时间演化的场景几何。近期的前馈模型让多相机动态视频的稠密重建越来越容易，但「看起来合理」并不等于几何一致；基于优化的方法虽然会进一步精修，相机与场景几何仍残留可观误差。作者提出 Jojo4D：从两台同步、未标定的相机出发，先用前馈预测初始化并做跨视频轨迹对齐，再…</p><p class="lang lang-en lang-block" data-lang="en">Accurate 4D reconstruction from a few cameras offers a flexible way to reconstruct dynamic scenes for spatial measurement and robotic interaction. Cameras may be stationary, moving, or mixed, with unknown cali…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.37946">abs</a><a href="https://arxiv.org/pdf/2611.37946">PDF</a><a href="../../papers/arxiv-2611.37946/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2611.37461/index.html"><img src="../../assets/media/2026-12-01/arxiv-2611.37461/fig-001.webp" alt="FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2611.37461/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">FlowSurf4D：用显式 3D 流场同时拿到动态曲面重建与稠密对应</span><span class="lang lang-en lang-inline" data-lang="en">FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-27 · score 13 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Mohamed Ebbed, Daniele Baieri, Vladislav Golyanik, Zorah Lähner</div>
+  <span class="score">评分 13/10</span>
+  <div class="tags"><span class="tag">4D 重建</span><span class="tag">神经 SDF</span><span class="tag">3D 流场</span><span class="tag">稠密对应</span><span class="tag">滑动窗口</span><span class="tag">时间一致性</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「对应」做成模型的第一等输出（相邻帧双向 3D 流场），再用它反过来约束几何，于是曲面精度与对应精度同时提升；代价是离线，单 GPU 每帧 43 分钟。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从多视角视频重建形变曲面时，「每帧都准」与「跨时间有稠密对应」长期不可兼得：逐帧独立重建曲面最准但没有对应；模板法天生带对应却抓不住模板之外的细节与运动；动态高斯跟踪的是不落在曲面上的基元；规范形变法只通过规范空间关联两帧，而每帧的形变各自拟合、彼此不必一致。作者提出 FlowSurf4D：用规范 SDF、形变场，以及相邻帧之间的双向 3D 流场来表示形变曲面，让帧间对应成为模型的显式输出。流场由光流监督、用于规范…</p><p class="lang lang-en lang-block" data-lang="en">Reconstructing a deforming surface from multi-view video that is both accurate in every frame and in dense correspondence over time remains an open problem. Existing methods trade one for the other: reconstruc…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.37461">abs</a><a href="https://arxiv.org/pdf/2611.37461">PDF</a><a href="../../papers/arxiv-2611.37461/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2611.35950/index.html"><img src="../../assets/media/2026-12-01/arxiv-2611.35950/fig-001.webp" alt="RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2611.35950/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">RevolveVLN：让自我中心记忆随智能体演化，走向 VLN 的空间智能</span><span class="lang lang-en lang-inline" data-lang="en">RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-26 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Yilin Jia, Yangyi Zhong, Hongze Yao, Mai Liu</div>
+  <span class="score">评分 11/10</span>
+  <div class="tags"><span class="tag">VLN</span><span class="tag">空间记忆</span><span class="tag">几何基础模型</span><span class="tag">相对位姿</span><span class="tag">注意力调制</span><span class="tag">具身导航</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：历史帧不再冻结在「当时看到的几何」上，而是每步用流式几何模型的最新状态重刷内容、用当前位姿重算相对位置；3 个模块里 Reinforce 最关键（去掉后 SR 从 64.22 掉到 42.79），短板是「精确距离/角度」类指令（PM 12.9% vs GPT-6.1-sol 43.8%）。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉语言导航（VLN）需要一种随新观测与智能体位姿变化而演化的空间记忆。几何增强的 VLN 方法用几何基础模型的特征丰富历史帧，但这些帧仍绑定在它们被观测时的几何上，与智能体只是隐式相关，空间智能因此受限。作者观察到流式几何基础模型本身已经维护了一个聚合过去观测、位姿与共享坐标系 3D 点的当前状态，于是提出 RevolveVLN：把这一机会转成「演化式自我中心记忆」（Evolving Egocentric Mem…</p><p class="lang lang-en lang-block" data-lang="en">Vision-Language Navigation (VLN) requires spatial memory that evolves with new observations and the agent&#x27;s changing pose. Geometry-enhanced VLN methods build spatial memory for vision-language models by enric…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.35950">abs</a><a href="https://arxiv.org/pdf/2611.35950">PDF</a><a href="../../papers/arxiv-2611.35950/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2611.35769/index.html"><img src="../../assets/media/2026-12-01/arxiv-2611.35769/fig-001.webp" alt="GeomSat: Learning Geometric-Aware Representations for Very High Resolution Satellite Imagery" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2611.35769/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GeomSat：为超高分辨率卫星影像学习几何感知表示</span><span class="lang lang-en lang-inline" data-lang="en">GeomSat: Learning Geometric-Aware Representations for Very High Resolution Satellite Imagery</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-26 · score 10 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Xavier Bou, Gabriele Facciolo, Thibaud Ehret</div>
+  <span class="score">评分 10/10</span>
+  <div class="tags"><span class="tag">卫星影像</span><span class="tag">几何预训练</span><span class="tag">跨视角补全</span><span class="tag">单目高度</span><span class="tag">稠密匹配</span><span class="tag">传感器条件化</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「卫星多视角 + LiDAR 标注」做成可规模化的几何预训练语料，再用采集几何元数据（视角、GSD、太阳角）条件化单目高度与匹配；指标高度 MAE 0.91 m（自有测试集）、匹配 EPE 1.804 px，但跨传感器（US3D）绝对高度明显退化。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">超高分辨率（VHR）卫星影像支持灾害管理、环境监测等应用，但要真正用起来，必须在视角、光照与大气条件变化下恢复场景几何。现有卫星重建方法通常需要多张影像加逐场景优化，而为自然图像开发的通用几何模型迁移到卫星数据上表现很差。作者提出 GeomSat：一套自动化、可扩展的卫星几何学习流水线，包含数据生成、自监督预训练，以及在两个几何任务上的微调——单目高度估计与稠密对应。数据来自 Pleiades 原始产品，生成约 1…</p><p class="lang lang-en lang-block" data-lang="en">Very-high-resolution (VHR) satellite imagery enables applications such as disaster management or environmental monitoring. Using these observations effectively requires recovering the geometry of the scene des…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.35769">abs</a><a href="https://arxiv.org/pdf/2611.35769">PDF</a><a href="../../papers/arxiv-2611.35769/index.html">完整单篇海报</a></div>
+</article></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/mvp-ai-lab/SpatialArena">mvp-ai-lab/SpatialArena</a></strong><div>SpatialArena is an open arena for geometric foundation models: monocular depth networks, feed-forward 3D/4D reconstruction models, and vision–language models that predict geometry.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 25 · 更新 2026-11-30 · score 9 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：3d, 3dvision, computer-vision, vlm</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/eve123xy/rs-self-unrolling">eve123xy/rs-self-unrolling</a></strong><div>3D Foundation Models Are Blind to Time: Training-Free Rolling-Shutter Self-Unrolling (submitted to Image and Vision Computing)</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-11-29 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, camera-pose, computer-vision, foundation-models, pytorch</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-11-30 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/DaniilSinitsyn/raytun3r">DaniilSinitsyn/raytun3r</a></strong><div>RayTun3R: Online Camera Adaptation in 3D Foundation Models</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-11-30 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/All-3R-SLAM-in-this-Repo">3D-Vision-World/All-3R-SLAM-in-this-Repo</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 297 · 更新 2026-11-30 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div></div>
+  
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
