@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
-  <title>Daily Paper Reader 2026-12-01</title>
+  <title>Daily Paper Reader 2026-12-03</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -12,88 +12,117 @@
 </head>
 <body>
 <a class="skip-link" href="#content">跳到内容</a>
-<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-12-01/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-12-03/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
 <main class="wrap" id="content">
 
 <section class="hero">
   <div class="hero-copy">
-    <div class="meta">静态网页 · 2026-12-01</div>
+    <div class="meta">静态网页 · 2026-12-03</div>
     <h1>可靠状态估计与空间智能每日论文阅读</h1>
     <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
-    <div class="links"><a class="btn" href="daily/2026-12-01/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
+    <div class="links"><a class="btn" href="daily/2026-12-03/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
   </div>
-  <div class="stats"><span class="stat">候选论文：6</span><span class="stat">推荐论文：5</span><span class="stat">新论文：6</span><span class="stat">仓库：5</span><span class="stat">新仓库：2</span></div>
+  <div class="stats"><span class="stat">候选论文：17</span><span class="stat">推荐论文：8</span><span class="stat">新论文：17</span><span class="stat">仓库：18</span><span class="stat">新仓库：9</span></div>
 </section>
-<section class="section brief"><h2>今日概览</h2><ul>
-<li><strong>五篇论文回答的是同一个问题，只是层次不同。</strong> UniFoS 与 Jojo4D 都回到了 bundle adjustment：前者用不需要真值相机的鲁棒 BA 修相机、修极线几何，后者用两遍紧核 BA 同时修内参、位姿与自由 3D 点。FlowSurf4D 把「帧间对应」做成显式可微的流场，让时间约束回流到几何优化。RevolveVLN 把「几何状态随观测演化」用在导航记忆上。GeomSat 则把采集几何（视角、GSD、太阳角）条件化进几何头。</li>
-<li><strong>最硬的两个数字</strong>：Jojo4D 把 7 数据集平均相机旋转误差从 0.66° 降到 0.36°、点云 F1@22cm 从 65.9% 提到 80.9%；UniFoS 在合成数据上把源视图 EPE 从 8.23 px（去掉细化模块）压到 1.86 px，2K 下 30 FPS / 15 FPS。</li>
-<li><strong>代价同样清楚，而且都不是实时</strong>：Jojo4D 150 帧 8 相机 77.1 分钟、FlowSurf4D 单帧 43 分钟；UniFoS 是唯一实时的，但无标定分支 TensorRT 下要 59 ms（2K 15 FPS），作者自承单卡做不到完全实时。</li>
-<li><strong>A 级今天没有新增论文，但 RevolveVLN 承担了 A 级的桥接角色</strong>：它在采集侧被归到 S 级（几何基础模型为主线），实际贡献是具身导航/空间推理，所以放在「A 级桥接」里读更合适。</li>
-<li><strong>医疗过滤</strong>：候选里 <code>CryoDINO</code>（2611.35228，冷冻电镜断层成像、细胞亚结构、结构生物学）按规则排除，未写入推荐、翻译与媒体。</li>
-<li><strong>采集连续第 5 天降级</strong>：arXiv 4 条查询 3 条 429（SLAM/学习+几何优化、4D 重建、具身导航+GNSS 三组全部失败），GitHub 8 条查询 7 条 403（未认证 IP <code>60.82.116.57</code> 配额用尽）。因此 A/A-/B/B-/C 的零新增是<strong>采集下限</strong>，不能读作方向停滞。</li>
-<li><strong>媒体</strong>：PaperCropper 依赖不可用（本机缺 torch / numpy / doclayout-yolo），自动回退到 arXiv 官方 HTML 原图；5 篇各 6 张（FlowSurf4D 手工重排为 3 张主图），逐张检查均值/标准差，无全黑、全白或纯掩码图。</li>
-</ul></section>
+<section class="section brief"><h2>今日概览</h2><p>今天候选 22 篇、新增 17 篇，推荐 8 篇：S 级 3 篇、A 级 2 篇、A- 级 1 篇、B 级 1 篇、B- 级 1 篇、C 级 0 篇。主线非常集中：<strong>前馈 4D 重建开始把“相机、深度、运动、语义”收进同一个前向通道</strong>（U4DR、Flow4RT、TracksTo4DGS 分别代表统一输出、闭式几何对齐、轨迹驱动高斯三条路线），而状态估计一侧出现了两篇“把误差结构讲清楚”的工作——单目-惯性 SLAM 里深度提升点的度量误差分解（2612.01853），以及用右不变 EKF 同时做估计与不确定度预测的主动 SLAM（2612.01506）。这两个方向今天其实是同一件事的两端：前馈模型把几何变成可微的中间变量，状态估计则要回答这些变量到底有多可信。</p>
+<p>过滤情况：5 篇历史重复论文已按 <code>is_new</code> 过滤；今日候选的标题/摘要中未出现医疗、生物医学或临床方向论文，因此没有触发医疗排除规则（0 篇被剔除）。采集阶段有 2 个查询失败（1 条 arXiv 查询读超时、1 条 GitHub 查询 SSL EOF），已由其余查询与 RSS 兜底覆盖，未影响候选池。</p></section>
 <section class="section" id="papers">
-  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 6 篇候选中按 S/A 层级与评分推荐前 5 篇；靠后候选不在网页中展开。</p></div>
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 17 篇候选中按 S/A 层级与评分推荐前 8 篇；靠后候选不在网页中展开。</p></div>
   <div class="grid"><article class="card">
-  <a class="thumb" href="papers/arxiv-2611.37087/index.html"><img src="assets/media/2026-12-01/arxiv-2611.37087/fig-001.webp" alt="UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.37087/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">UniFoS：把 3D 基础模型先验与双目几何统一起来，做 2K 实时人体高斯泼溅</span><span class="lang lang-en lang-inline" data-lang="en">UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-27 · score 19 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <a class="thumb" href="papers/arxiv-2612.01487/index.html"><img src="assets/media/2026-12-03/arxiv-2612.01487/fig-001.webp" alt="Unified 4D Reconstructor: Feed-Forward Dynamic Scene Reconstruction from Monocular Video with State Space Models" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.01487/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">U4DR：冻结 DINOv3 加状态空间解码器，一次前向出齐度量深度、射线相机、光流与语义</span><span class="lang lang-en lang-inline" data-lang="en">Unified 4D Reconstructor: Feed-Forward Dynamic Scene Reconstruction from Monocular Video with State Space Models</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 18 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
   <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Shunyuan Zheng, Boyao Zhou, Chenyang Wang, Kunyi Xie</div>
-  <span class="score">评分 19/10</span>
-  <div class="tags"><span class="tag">3D 基础模型</span><span class="tag">高斯泼溅</span><span class="tag">双目细化</span><span class="tag">相机自校正</span><span class="tag">bundle adjustment</span><span class="tag">实时渲染</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：把 3D 基础模型当成「粗几何初始化器」、把双目迭代细化当成「几何纠正器」，两者串起来后，人体高斯泼溅在无深度监督、无相机标定两种设置下都能 2K 实时；代价是无标定分支的单卡延迟翻倍（TensorRT 29 ms → 59 ms），几何增益主要落在 EPE 与弱纹理/遮挡区。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">人体新视角合成的三个要求互相牵制：几何保真、跨视角一致、渲染效率。前馈高斯泼溅靠单次网络推理绕开逐场景优化，但现有基于双目立体匹配的做法高度依赖精确标定，在被遮挡或弱纹理区域明显退化。3D 基础模型（如 DUSt3R、VGGT、Depth Anything 3）能给出全局一致的粗几何并支持无位姿重建，可它们的深度普遍偏平滑、跨视角细节不一致，预测相机也不满足严格的极线约束。作者提出 UniFoS：先用冻结的 3D…</p><p class="lang lang-en lang-block" data-lang="en">Human novel view synthesis places coupled demands on geometric fidelity, cross-view consistency, and rendering efficiency. Feed-forward Gaussian Splatting has shown strong potential for this task by avoiding p…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.37087">abs</a><a href="https://arxiv.org/pdf/2611.37087">PDF</a><a href="papers/arxiv-2611.37087/index.html">完整单篇海报</a></div>
+  <div class="meta">作者：Masahiro Ogawa, Qi An, Atsushi Yamashita</div>
+  <span class="score">评分 18/10</span>
+  <div class="tags"><span class="tag">几何基础模型</span><span class="tag">4D 重建</span><span class="tag">射线-深度表示</span><span class="tag">状态空间模型</span><span class="tag">闭式相机求解</span><span class="tag">度量深度</span><span class="tag">流式推理</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把 4D 重建拆成“射线 + 深度”一个几何基元，相机由可微加权最小二乘闭式解出，跨帧只用一个定长状态传递；结果是 8 个测试集 AbsRel 0.175（Any4D 0.253）、点云 Chamfer 0.916 m（MoGe-3 1.213 m），且短片段权重可零重训流式跑完 2573 帧、误差只涨 5%。代价是位姿精度反而不如 DA3（AUC@3° 0.734…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从视频重建动态场景通常被拆成相机位姿、深度、光流和分割四套系统，再回头对账。作者提出 Unified 4D Reconstructor（U4DR）：一个前馈网络读入视频片段，在一次前向、同一世界系里给出 4D 重建所需的全部输出——度量深度、逐像素视线（由它闭式反推相机内参与位姿）、语义分割、光流和运动物体掩码。所有输出来自同一个冻结的 DINOv3 编码器和一个共享解码器，几何统一为“射线 + 深度”表示，因此恢…</p><p class="lang lang-en lang-block" data-lang="en">Reconstructing a dynamic scene from video is usually split across separate systems for camera pose, depth, optical flow and segmentation, whose outputs must then be reconciled. We present the Unified 4D Recons…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.01487">abs</a><a href="https://arxiv.org/pdf/2612.01487">PDF</a><a href="papers/arxiv-2612.01487/index.html">完整单篇海报</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="papers/arxiv-2611.37946/index.html"><img src="assets/media/2026-12-01/arxiv-2611.37946/fig-001.webp" alt="Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.37946/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Jojo4D：动态场景里 bundle adjustment 的反击——两台未标定相机也能重建 4D</span><span class="lang lang-en lang-inline" data-lang="en">Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-28 · score 14 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <a class="thumb" href="papers/arxiv-2612.00210/index.html"><img src="assets/media/2026-12-03/arxiv-2612.00210/fig-001.webp" alt="TracksTo4DGS: Feed-Forward 4D Gaussian Splatting from Dense Tracks" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.00210/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">TracksTo4DGS：让冻结的跟踪与重建模型定轨迹，网络只学高斯外观</span><span class="lang lang-en lang-inline" data-lang="en">TracksTo4DGS: Feed-Forward 4D Gaussian Splatting from Dense Tracks</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 17 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
   <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Johannes Weidenfeller, Frano Rajič, Dante Boeri, Sergey Prokudin</div>
+  <div class="meta">作者：Leo Segre, Yoad Tewel, Gal Chechik, Yuval Atzmon</div>
+  <span class="score">评分 17/10</span>
+  <div class="tags"><span class="tag">前馈 4DGS</span><span class="tag">稠密轨迹</span><span class="tag">冻结基础模型</span><span class="tag">稀疏瓶颈</span><span class="tag">低秩运动</span><span class="tag">零样本泛化</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：高斯中心直接绑在 VGGT-Ω + AllTracker 提升出的 3D 轨迹上，网络只预测协方差、不透明度和颜色残差；6 个基准平均 PSNR 24.66（MoVieS 21.58，+3.1 dB），与逐场景优化的 Shape of Motion 只差 0.43 dB 却快约 100 倍。代价是窗口独立、属性在窗口内恒定、且完全继承冻结模型的深度/跟踪/相机误差。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从单目视频渲染动态场景需要同时恢复几何、运动与外观。跟踪与重建基础模型已在几何和稠密对应上前进很多，但它们输出的是点云，缺少渲染高质量视频所需的表示。本文提出 TracksTo4DGS：把场景几何与运动从外观中解耦，不再通过有歧义的渲染损失从零学时序动态，而是用冻结的基础模型显式定义每个高斯的三维轨迹，再由专门的属性网络只学渲染所需的其余属性。为使稠密跟踪数据在计算上可行，一个稀疏瓶颈先在一小组代表性轨迹（种子）上…</p><p class="lang lang-en lang-block" data-lang="en">Rendering dynamic scenes from monocular video has attracted growing interest, driven by applications in AR/VR, egocentric perception, and embodied AI. The task is challenging, as it requires jointly recovering…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.00210">abs</a><a href="https://arxiv.org/pdf/2612.00210">PDF</a><a href="papers/arxiv-2612.00210/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="papers/arxiv-2611.40995/index.html"><img src="assets/media/2026-12-03/arxiv-2611.40995/fig-001.webp" alt="Flow4RT: Seeing Motion through Geometry" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2611.40995/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Flow4RT：把运动看成“位移后的几何”，用一个共享头加闭式刚性对齐同时得到位姿、重建与 3D 轨迹</span><span class="lang lang-en lang-inline" data-lang="en">Flow4RT: Seeing Motion through Geometry</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-30 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Shenhan Qian, Shangzhe Wu, Daniel Cremers</div>
+  <span class="score">评分 16/10</span>
+  <div class="tags"><span class="tag">4D 重建</span><span class="tag">3D 点跟踪</span><span class="tag">闭式刚性对齐</span><span class="tag">可微 Procrustes</span><span class="tag">刚性权重</span><span class="tag">无位姿头</span><span class="tag">几何优化</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：位姿不再是回归量，而是刚性加权 Procrustes 的闭式解；局部点图与位移点图共用同一个 DPT 头，于是重建、跟踪、位姿三件事由同一次对齐给出。WorldTrack 总体 87.8 APD/0.146 EPE（4RC 85.3/0.172），ScanNet ATE 0.0284（4RC 0.0315）；多视图联合上下文 +3.7 跟踪 APD，学到的刚性权重甚至…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">多数动态场景前馈模型沿用 VGGT 的多头设计：一个专门的头回归相机位姿，另外的解码器预测运动或轨迹。对图像对而言，Flow4R 给出过几何替代：预测局部与位移 3D 点图加一张刚性图，用一次闭式对齐同时恢复相机位姿、重建与跟踪。本文提出Flow4RT，把这一形式推广到多视图联合推理，把运动视为“位移后的几何”。两种输出归约为同一基元——带逐像素权重的 3D 点图，权重分别表示几何置信度与刚性——因此一个共享稠密头…</p><p class="lang lang-en lang-block" data-lang="en">Most feedforward models for dynamic scenes follow VGGT&#x27;s multi-head design: a dedicated head regresses camera poses, while separate decoders predict motion or tracks. For image pairs, Flow4R offered a geometri…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.40995">abs</a><a href="https://arxiv.org/pdf/2611.40995">PDF</a><a href="papers/arxiv-2611.40995/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="papers/arxiv-2612.01506/index.html"><img src="assets/media/2026-12-03/arxiv-2612.01506/fig-001.webp" alt="Invariant EKF Based Active SLAM for 3D Exploration with Frontier-Guided Uncertainty-Aware Action Selection" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.01506/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">把右不变 EKF 同时用作估计器与“不确定度预言机”：3D 主动 SLAM 的逐步动作选择</span><span class="lang lang-en lang-inline" data-lang="en">Invariant EKF Based Active SLAM for 3D Exploration with Frontier-Guided Uncertainty-Aware Action Selection</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 17 · A层 · Robust State Estimation / Uncertainty · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Mengya Xu, Shengduo Chen, Xianjia Yu, Liang Zhao</div>
   <span class="score">评分 14/10</span>
-  <div class="tags"><span class="tag">bundle adjustment</span><span class="tag">动态场景</span><span class="tag">无标定多相机</span><span class="tag">鲁棒优化</span><span class="tag">稠密匹配</span><span class="tag">4D 重建</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「前馈预测」降级为初始化、把「稠密匹配 + 严格鲁棒核 + 自由 3D 点」升级为主力，动态多相机重建的相机与几何精度同时抬起来；代价是离线、每步 5–31 s，且依赖同步采集。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从少量相机做 4D 重建，是动态场景空间测量与机器人交互的基础。相机可能是静止的、运动的或混合的，标定也可能未知，因此必须在同一坐标系里联合恢复相机参数与随时间演化的场景几何。近期的前馈模型让多相机动态视频的稠密重建越来越容易，但「看起来合理」并不等于几何一致；基于优化的方法虽然会进一步精修，相机与场景几何仍残留可观误差。作者提出 Jojo4D：从两台同步、未标定的相机出发，先用前馈预测初始化并做跨视频轨迹对齐，再…</p><p class="lang lang-en lang-block" data-lang="en">Accurate 4D reconstruction from a few cameras offers a flexible way to reconstruct dynamic scenes for spatial measurement and robotic interaction. Cameras may be stationary, moving, or mixed, with unknown cali…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.37946">abs</a><a href="https://arxiv.org/pdf/2611.37946">PDF</a><a href="papers/arxiv-2611.37946/index.html">完整单篇海报</a></div>
+  <div class="tags"><span class="tag">不变 EKF</span><span class="tag">主动 SLAM</span><span class="tag">不确定度感知规划</span><span class="tag">NEES 一致性</span><span class="tag">前沿探索</span><span class="tag">3D 建图</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把误差定义换成右不变、把协方差预测交给同一个滤波器，再用“虚拟更新”在动作执行前算出后验协方差迹；结果是 18 组同策略对比里 17 组 NEES 更接近 1（Cor(ii) 0.96 vs 2.62）、位置 RMSE 108.1 vs 130.5 cm，代价是每步规划 16–19 ms（纯前沿法 3–4 ms）且计算随特征数超线性。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">自主探索中的主动 SLAM 需要在覆盖环境与估计精度之间取舍。基于协方差的规划依赖不确定度估计，而传统扩展卡尔曼滤波（EKF）SLAM 会因线性化误差低估协方差。本文提出面向未知三维环境的右不变扩展卡尔曼滤波（RIEKF）主动 SLAM 框架：前端用前沿（frontier）做全局规划，局部则逐步做不确定度感知的动作选择——每一步先按到当前子目标的距离筛选候选动作，再在保留集合中选预测协方差迹最小的动作。RIEKF…</p><p class="lang lang-en lang-block" data-lang="en">Active simultaneous localization and mapping (SLAM) for autonomous exploration requires balancing environment coverage and estimation accuracy. Covariance-based planning relies on uncertainty estimates, which…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.01506">abs</a><a href="https://arxiv.org/pdf/2612.01506">PDF</a><a href="papers/arxiv-2612.01506/index.html">半海报</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="papers/arxiv-2611.37461/index.html"><img src="assets/media/2026-12-01/arxiv-2611.37461/fig-001.webp" alt="FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.37461/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">FlowSurf4D：用显式 3D 流场同时拿到动态曲面重建与稠密对应</span><span class="lang lang-en lang-inline" data-lang="en">FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-27 · score 13 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Mohamed Ebbed, Daniele Baieri, Vladislav Golyanik, Zorah Lähner</div>
-  <span class="score">评分 13/10</span>
-  <div class="tags"><span class="tag">4D 重建</span><span class="tag">神经 SDF</span><span class="tag">3D 流场</span><span class="tag">稠密对应</span><span class="tag">滑动窗口</span><span class="tag">时间一致性</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「对应」做成模型的第一等输出（相邻帧双向 3D 流场），再用它反过来约束几何，于是曲面精度与对应精度同时提升；代价是离线，单 GPU 每帧 43 分钟。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从多视角视频重建形变曲面时，「每帧都准」与「跨时间有稠密对应」长期不可兼得：逐帧独立重建曲面最准但没有对应；模板法天生带对应却抓不住模板之外的细节与运动；动态高斯跟踪的是不落在曲面上的基元；规范形变法只通过规范空间关联两帧，而每帧的形变各自拟合、彼此不必一致。作者提出 FlowSurf4D：用规范 SDF、形变场，以及相邻帧之间的双向 3D 流场来表示形变曲面，让帧间对应成为模型的显式输出。流场由光流监督、用于规范…</p><p class="lang lang-en lang-block" data-lang="en">Reconstructing a deforming surface from multi-view video that is both accurate in every frame and in dense correspondence over time remains an open problem. Existing methods trade one for the other: reconstruc…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.37461">abs</a><a href="https://arxiv.org/pdf/2611.37461">PDF</a><a href="papers/arxiv-2611.37461/index.html">完整单篇海报</a></div>
+  <a class="thumb" href="papers/arxiv-2612.01853/index.html"><img src="assets/media/2026-12-03/arxiv-2612.01853/fig-001.webp" alt="Metrically Biased, Visually Consistent: The Error Structure of Depth-Lifted Dynamic Points in Monocular-Inertial SLAM" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.01853/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">视觉一致但度量有偏：单目-惯性 SLAM 中“深度提升动态点”的误差结构</span><span class="lang lang-en lang-inline" data-lang="en">Metrically Biased, Visually Consistent: The Error Structure of Depth-Lifted Dynamic Points in Monocular-Inertial SLAM</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 15 · A层 · Robust State Estimation / Uncertainty · cs.RO, cs.CV</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Marco Giberna, Miguel Fernandez-Cortizas, Jose Luis Sanchez-Lopez, Holger Voos</div>
+  <span class="score">评分 15/10</span>
+  <div class="tags"><span class="tag">单目-惯性 SLAM</span><span class="tag">动态点</span><span class="tag">度量深度</span><span class="tag">规范自由度</span><span class="tag">误差结构</span><span class="tag">可观测性</span><span class="tag">不确定性</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：重投影残差小不代表度量对——共享平移模型有一参数尺度规范族，选谁由深度先验决定；误差中 46%–91% 由同一行人在同一时刻共享，所以多点平均没用、短时差分有用；把深度对齐到 SLAM 地图只会把地图的 5.5%–16.9% 压缩搬进来。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">单目-惯性 SLAM 无法在没有额外运动或度量约束时三角化独立运动的点，因此提升到 3D 的动态点必须从别处获得深度。本文研究用学习式度量单目深度做这件事时引入的误差。在六个动态 SLAM 序列上，行人点的重投影中位残差只有 0.7–2.2 px，但与真值的距离仍达 0.31–0.80 m。作者证明两关键帧共享平移模型对精确解存在一参数规范族：缩放端点深度会改变度量构型（包括共享平移），却保持所有图像视线不变。跨两…</p><p class="lang lang-en lang-block" data-lang="en">Monocular-inertial SLAM cannot triangulate independently moving points without additional motion or metric constraints, so dynamic points lifted into 3D must obtain their depth from another source. We study th…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.01853">abs</a><a href="https://arxiv.org/pdf/2612.01853">PDF</a><a href="papers/arxiv-2612.01853/index.html">半海报</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="papers/arxiv-2611.35950/index.html"><img src="assets/media/2026-12-01/arxiv-2611.35950/fig-001.webp" alt="RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.35950/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">RevolveVLN：让自我中心记忆随智能体演化，走向 VLN 的空间智能</span><span class="lang lang-en lang-inline" data-lang="en">RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in Vision-Language Navigation</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-26 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Yilin Jia, Yangyi Zhong, Hongze Yao, Mai Liu</div>
-  <span class="score">评分 11/10</span>
-  <div class="tags"><span class="tag">VLN</span><span class="tag">空间记忆</span><span class="tag">几何基础模型</span><span class="tag">相对位姿</span><span class="tag">注意力调制</span><span class="tag">具身导航</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：历史帧不再冻结在「当时看到的几何」上，而是每步用流式几何模型的最新状态重刷内容、用当前位姿重算相对位置；3 个模块里 Reinforce 最关键（去掉后 SR 从 64.22 掉到 42.79），短板是「精确距离/角度」类指令（PM 12.9% vs GPT-6.1-sol 43.8%）。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉语言导航（VLN）需要一种随新观测与智能体位姿变化而演化的空间记忆。几何增强的 VLN 方法用几何基础模型的特征丰富历史帧，但这些帧仍绑定在它们被观测时的几何上，与智能体只是隐式相关，空间智能因此受限。作者观察到流式几何基础模型本身已经维护了一个聚合过去观测、位姿与共享坐标系 3D 点的当前状态，于是提出 RevolveVLN：把这一机会转成「演化式自我中心记忆」（Evolving Egocentric Mem…</p><p class="lang lang-en lang-block" data-lang="en">Vision-Language Navigation (VLN) requires spatial memory that evolves with new observations and the agent&#x27;s changing pose. Geometry-enhanced VLN methods build spatial memory for vision-language models by enric…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.35950">abs</a><a href="https://arxiv.org/pdf/2611.35950">PDF</a><a href="papers/arxiv-2611.35950/index.html">完整单篇海报</a></div>
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.00050">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.00050"><span class="lang lang-zh lang-inline" data-lang="zh">KV-SLAM：把几何基础模型塞进 KV 缓存，单卡 35 FPS 的单目稠密 SLAM</span><span class="lang lang-en lang-inline" data-lang="en">KV-SLAM: Real-Time SLAM via Flexible KV Caching</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-11-28 · score 9 · A-层 · Real-time / GPU Robotics Systems · cs.CV</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Shuyuan Zhang, Yuzhou Cheng, Marwan Taher, Andrew J. Davison</div>
+  <span class="score">评分 12/10</span>
+  <div class="tags"><span class="tag">稠密 SLAM</span><span class="tag">几何基础模型</span><span class="tag">KV 缓存</span><span class="tag">Sim(3) 位姿图</span><span class="tag">实时</span><span class="tag">地图复用</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把 π³X 的跨视图注意力 KV 缓存当作“局部地图”，用点图匹配判断几何支撑是否足够，不够就检索历史视角重建缓存或新增关键帧，后端 Sim(3) 位姿图收全局；TUM 0.030 m、EuRoC 0.098 m、KITTI 15.43 m、Oxford 2.67 m，7-Scenes 34.9 FPS。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">本文提出 KV-SLAM：以灵活的键值（KV）缓存为核心、搭配现成几何模型的实时单目稠密 SLAM 系统。一个有界局部缓存支持帧级跟踪，一个持久全局关键帧地图保留更长历史。当缓存缺少足够几何支撑时，系统从全局地图选取视角：若这些视角足够，就重建缓存；否则把当前帧加为关键帧，并用两者共同构建缓存。该设计使系统能在已建图区域继续定位，同时控制关键帧增长。KV-SLAM 在室内外基准上取得当前最佳性能，并在 7-Scen…</p><p class="lang lang-en lang-block" data-lang="en">We present KV-SLAM, a real-time monocular dense SLAM system built around flexible key-value (KV) caching with an off-the-shelf geometry model. A bounded local cache supports frame-level tracking, while a persi…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.00050">abs</a><a href="https://arxiv.org/pdf/2612.00050">PDF</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="papers/arxiv-2611.35769/index.html"><img src="assets/media/2026-12-01/arxiv-2611.35769/fig-001.webp" alt="GeomSat: Learning Geometric-Aware Representations for Very High Resolution Satellite Imagery" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2611.35769/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GeomSat：为超高分辨率卫星影像学习几何感知表示</span><span class="lang lang-en lang-inline" data-lang="en">GeomSat: Learning Geometric-Aware Representations for Very High Resolution Satellite Imagery</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-11-26 · score 10 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
-  <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Xavier Bou, Gabriele Facciolo, Thibaud Ehret</div>
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.01495">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.01495"><span class="lang lang-zh lang-inline" data-lang="zh">PhysMap：在 3DGS SLAM 里边建图边估物体密度、杨氏模量与泊松比</span><span class="lang lang-en lang-inline" data-lang="en">PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 18 · B层 · Neural Rendering / 3DGS / NeRF · cs.CV, cs.RO</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Sibaek Lee, Seongbo Ha, Minchul Kang, Kyeongsu Kang</div>
   <span class="score">评分 10/10</span>
-  <div class="tags"><span class="tag">卫星影像</span><span class="tag">几何预训练</span><span class="tag">跨视角补全</span><span class="tag">单目高度</span><span class="tag">稠密匹配</span><span class="tag">传感器条件化</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「卫星多视角 + LiDAR 标注」做成可规模化的几何预训练语料，再用采集几何元数据（视角、GSD、太阳角）条件化单目高度与匹配；指标高度 MAE 0.91 m（自有测试集）、匹配 EPE 1.804 px，但跨传感器（US3D）绝对高度明显退化。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">超高分辨率（VHR）卫星影像支持灾害管理、环境监测等应用，但要真正用起来，必须在视角、光照与大气条件变化下恢复场景几何。现有卫星重建方法通常需要多张影像加逐场景优化，而为自然图像开发的通用几何模型迁移到卫星数据上表现很差。作者提出 GeomSat：一套自动化、可扩展的卫星几何学习流水线，包含数据生成、自监督预训练，以及在两个几何任务上的微调——单目高度估计与稠密对应。数据来自 Pleiades 原始产品，生成约 1…</p><p class="lang lang-en lang-block" data-lang="en">Very-high-resolution (VHR) satellite imagery enables applications such as disaster management or environmental monitoring. Using these observations effectively requires recovering the geometry of the scene des…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2611.35769">abs</a><a href="https://arxiv.org/pdf/2611.35769">PDF</a><a href="papers/arxiv-2611.35769/index.html">完整单篇海报</a></div>
+  <div class="tags"><span class="tag">3DGS SLAM</span><span class="tag">物理参数</span><span class="tag">不确定度融合</span><span class="tag">高斯过程</span><span class="tag">主动测量</span><span class="tag">在线建图</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把“物体是什么材质”做成地图的一个带方差的图层，用类别先验兜住模糊视角、用高斯过程把一次实测传播给相似物体；Replica 密度 ALDE 0.305、模量 1.106（比最佳外观法降一半以上/47%），Tracking ATE 0.23 cm，仍跑 15 FPS。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">在线 3D 地图能捕捉场景几何并回答语言查询，却无法说明物体被推、被压时会如何响应；现有物理参数估计方法则离线、逐物体、仅依赖外观。本文提出 PhysMap：一个在线高斯泼溅 SLAM 系统，用同时服务开放词汇查询的 DINOv3 特征估计每个物体的密度、杨氏模量与泊松比。每个外观估计带标准差，并与识别出的物体类别先验融合，使其在模糊与部分视角下仍可靠；交互测得的数值被当作地图观测，像相机帧一样进入地图，并由高斯过…</p><p class="lang lang-en lang-block" data-lang="en">Online 3D maps capture the geometry of a scene and answer language queries about its objects, but they do not tell how the objects respond when pushed or pressed. Existing estimators of physical parameters wor…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.01495">abs</a><a href="https://arxiv.org/pdf/2612.01495">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.01307">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.01307"><span class="lang lang-zh lang-inline" data-lang="zh">无锚点 UWB 雷达 SLAM：每次反射都给到达角，回环给度量约束而不只是“认出重访”</span><span class="lang lang-en lang-inline" data-lang="en">Anchorless Robot SLAM with UWB Radar: Per-Reflection AoA and Metric Loop Closure</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-01 · score 18 · B-层 · Traditional LiDAR/Visual SLAM · cs.RO</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Thomas Vreys, Anton Lambrecht, Adelina Giurea, Jono Vanhie-Van Gerwen</div>
+  <span class="score">评分 9/10</span>
+  <div class="tags"><span class="tag">UWB 雷达</span><span class="tag">无锚点 SLAM</span><span class="tag">到达角</span><span class="tag">度量回环</span><span class="tag">位姿图</span><span class="tag">退化环境</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：五个 802.15.4z 收发器用双天线相位差给每次反射一个方位，前端建占据子图、后端用相关性匹配恢复相对位姿；最高噪声档 ATE 1.562→0.138 m，回环精度 98.4%，而把度量回环换成拓扑约束 ATE 反升到 0.458 m。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉退化环境中的机器人 SLAM 需要一种在相机与 LiDAR 失效时仍可靠的传感方式。超宽带（UWB）雷达是有希望的替代，但无锚点 UWB 雷达 SLAM 在缺少定制天线阵列或平台运动时难以估计反射方位，也缺少度量回环来约束累积里程漂移。本文提出一个无锚点 UWB 雷达 SLAM 系统，在移动机器人上用五个现成 Qorvo IEEE 802.15.4z 收发器：每个接收机同时测量每次反射的距离与到达角，前端融合为…</p><p class="lang lang-en lang-block" data-lang="en">Robotic Simultaneous Localization and Mapping (SLAM) in visually degraded environments requires sensing that remains reliable when cameras and LiDAR may fail. Ultra Wideband (UWB) radar is a promising alternat…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.01307">abs</a><a href="https://arxiv.org/pdf/2612.01307">PDF</a></div>
 </article></div>
 </section>
 <section class="section" id="repos">
@@ -102,26 +131,77 @@
     <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
   </div>
   <div class="repo-list"><div class="repo">
-  <div><strong><a href="https://github.com/mvp-ai-lab/SpatialArena">mvp-ai-lab/SpatialArena</a></strong><div>SpatialArena is an open arena for geometric foundation models: monocular depth networks, feed-forward 3D/4D reconstruction models, and vision–language models that predict geometry.</div></div>
-  <div><div class="meta">新项目 · Python · ★ 25 · 更新 2026-11-30 · score 9 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：3d, 3dvision, computer-vision, vlm</div></div>
+  <div><strong><a href="https://github.com/aigc3d/PointSplatV2">aigc3d/PointSplatV2</a></strong><div>[arXiv 2026] PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction</div></div>
+  <div><div class="meta">新项目 · ★ 5 · 更新 2026-12-02 · score 8 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：4dgs, feedforward-4dgs, feedforward-neural-network, gaussian-splatting</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/eve123xy/rs-self-unrolling">eve123xy/rs-self-unrolling</a></strong><div>3D Foundation Models Are Blind to Time: Training-Free Rolling-Shutter Self-Unrolling (submitted to Image and Vision Computing)</div></div>
-  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-11-29 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, camera-pose, computer-vision, foundation-models, pytorch</div></div>
+  <div><strong><a href="https://github.com/airoman/dipolar-geometry">airoman/dipolar-geometry</a></strong><div>Foundational monograph and branchless computational kernels for Dipolar Geometry: inductive 2ᵏ-D Cayley–Dickson tower, universal 2ᵏ⁺¹-D Clifford Hinges, IEEE-754 error bounds, and 20M SIMD/GPU benchmarks — formally verified in Lean 4 (8 mo…</div></div>
+  <div><div class="meta">新项目 · TeX · ★ 0 · 更新 2026-12-02 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：branchless, cayley-dickson, clifford-torus, dipolar-geometry, formal-verification</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
-  <div><div class="meta">Python · ★ 0 · 更新 2026-11-30 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+  <div><strong><a href="https://github.com/Shawnjx/awesome-embodied-navigation">Shawnjx/awesome-embodied-navigation</a></strong><div>Curated papers on embodied navigation: UAV target search, aerial/ground VLN, ObjectNav, spatial intelligence, world models, and more. Powered by AeroNav Papers.</div></div>
+  <div><div class="meta">新项目 · ★ 3 · 更新 2026-12-02 · score 6 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：awesome, awesome-list, embodied-ai, embodied-navigation, objectnav</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/DaniilSinitsyn/raytun3r">DaniilSinitsyn/raytun3r</a></strong><div>RayTun3R: Online Camera Adaptation in 3D Foundation Models</div></div>
-  <div><div class="meta">Python · ★ 0 · 更新 2026-11-30 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+  <div><strong><a href="https://github.com/xiaoxu819/Awesome-Audio-Visual-Navigation">xiaoxu819/Awesome-Audio-Visual-Navigation</a></strong><div>A curated, reproducible bilingual (EN/ZH) literature corpus, normalized BibTeX, open-source code &amp; dataset index (G01-G62), structured evidence base, and paper archive (297 papers, 1997-2026) for Embodied Audio-Visual Navigation (AVN).</div></div>
+  <div><div class="meta">新项目 · HTML · ★ 1 · 更新 2026-12-02 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：audio-visual-navigation, awesome-list, bibtex, embodied-ai, multimodal-navigation</div></div>
 </div>
 <div class="repo">
-  <div><strong><a href="https://github.com/3D-Vision-World/All-3R-SLAM-in-this-Repo">3D-Vision-World/All-3R-SLAM-in-this-Repo</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
-  <div><div class="meta">★ 297 · 更新 2026-11-30 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+  <div><strong><a href="https://github.com/JackyLeo0925/on-device-vlm-nav">JackyLeo0925/on-device-vlm-nav</a></strong><div>On-device VLM embodied navigation with a sensor-grounded harness and 7B-to-3B LoRA trajectory distillation in Habitat-Sim.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 1 · 更新 2026-12-02 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：embodied-ai, habitat-sim, lora, qwen2-5-vl, qwen2-5-vl-7b</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/hzY4499/PRUDENT-Nav">hzY4499/PRUDENT-Nav</a></strong><div>Academic project page for PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation</div></div>
+  <div><div class="meta">新项目 · HTML · ★ 0 · 更新 2026-12-02 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/chas3stockwell/gnss-interference-watch">chas3stockwell/gnss-interference-watch</a></strong></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-02 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/emna-chermiti/GNSS-R-detect">emna-chermiti/GNSS-R-detect</a></strong></div>
+  <div><div class="meta">新项目 · C · ★ 0 · 更新 2026-12-02 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
 </div></div>
-  
+  <details class="repo-more"><summary>还有 10 个候选仓库</summary><div class="repo-list repo-list-muted"><div class="repo">
+  <div><strong><a href="https://github.com/Li-Guohui107/embodied-ai-multisensor-slam-navigation">Li-Guohui107/embodied-ai-multisensor-slam-navigation</a></strong><div>二维多传感器融合导航仿真：激光建图、EKF 地标定位、A* 与 DWA，附可操作的本地导航台。</div></div>
+  <div><div class="meta">新项目 · Python · ★ 1 · 更新 2026-12-02 · score 7</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/DSIMETRIC/offline-4d-reconstruction">DSIMETRIC/offline-4d-reconstruction</a></strong><div>Scalable offline 4D scene reconstruction and ground-truth generation framework for autonomous driving, targeting multi-sensor fusion, SLAM, ego-motion estimation, dynamic scene reconstruction, Gaussian Splatting, and uncertainty-aware geom…</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-01 · score 14 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/mvp-ai-lab/SpatialArena">mvp-ai-lab/SpatialArena</a></strong><div>SpatialArena is an open arena for geometric foundation models: monocular depth networks, feed-forward 3D/4D reconstruction models, and vision–language models that predict geometry.</div></div>
+  <div><div class="meta">Python · ★ 29 · 更新 2026-12-02 · score 9 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：3d, 3dvision, computer-vision, vlm</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/chang-xinhai/Awesome-Embodied-3DV">chang-xinhai/Awesome-Embodied-3DV</a></strong><div>A curated map of 3D/4D perception, reconstruction, generation, simulation-ready assets, and world models for embodied AI.</div></div>
+  <div><div class="meta">Python · ★ 17 · 更新 2026-12-02 · score 6 · A层 · Robotic Foundation Models / VLA</div><div class="meta">Topics：3d-generation, 3d-reconstruction, 3d-vision, awesome-list, computer-vision</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/VITA-Group/VeriWorld">VITA-Group/VeriWorld</a></strong><div>A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments. UE5 infra for AI-create verifiable 3D tasks via vibe coding for VLM/LLM evaluation with multi-turn protocol. Supports runtime Python/CUDA execution, agent harness desi…</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-02 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/guozhihuan01-hash/embodied-nav-papers">guozhihuan01-hash/embodied-nav-papers</a></strong><div>Auto-updated list of embodied navigation papers from arXiv (2024–Now)</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-01 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/pingbiqi/gps-pingbiqi">pingbiqi/gps-pingbiqi</a></strong><div>高性能 GPS/GNSS 信号控制与隔离技术方案。支持多频段隔离 (L1/L2/L5)，专注于无人机禁飞区模拟、室内信号净化及射频干扰研究。由炳光无线 (Bingguang Wireless) 提供硬件支持</div></div>
+  <div><div class="meta">★ 0 · 更新 2026-12-02 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：antidrone, gnss-security, gps-jammer, rf-interference, signal-blocker</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/willitopow/aplicacion-gnss">willitopow/aplicacion-gnss</a></strong><div>dibuja las coordenadas y une figuras, exporta a dxf</div></div>
+  <div><div class="meta">JavaScript · ★ 0 · 更新 2026-12-02 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/demiangomez/geode">demiangomez/geode</a></strong><div>A comprehensive Python framework for automated GNSS data processing, analysis, and management</div></div>
+  <div><div class="meta">Python · ★ 72 · 更新 2026-12-02 · score 3 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：gamit, gps, parallel, postgres, python-wrapper</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Jingong-Chen/Any3R">Jingong-Chen/Any3R</a></strong><div>Any3R: Feedforward 3D Reconstruction from Any Camera Type — pinhole, fisheye beyond 180°, 360° panoramas, or any mix, in one forward pass</div></div>
+  <div><div class="meta">Python · ★ 79 · 更新 2026-11-27 · score 2</div><div class="meta">Topics：3d-reconstruction, camera-pose-estimation, computer-vision, depth-estimation, feed-forward</div></div>
+</div></div></details>
 </section>
 
 <footer>静态站点 · 每日自动生成</footer>
