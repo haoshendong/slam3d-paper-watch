@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-07</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：0</span><span class="stat">推荐论文：0</span><span class="stat">新论文：0</span><span class="stat">仓库：14</span><span class="stat">新仓库：2</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li><strong>新增论文 0</strong>：<code>papers_new=0</code>、<code>papers_seen_filtered=22</code>、<code>papers_total=0</code>。22 篇均为 12-06 及之前日报已收录的条目，未把它们当“跟踪/更新”复述。</li>
+<li><strong>窗口为空有直接核验</strong>：直接查询 arXiv API，<code>cat:cs.RO</code> 在 2026-12-06 → 2026-12-07 窗口 <code>totalResults=0</code>（查询时刻 2026-12-07T00:03Z）。周一 08:00 运行早于 arXiv 当日公告（美东 20:00 / 北京次日 09:00），这条与“新增为 0”一致，若要看当日公告需在 09:30 CST 之后重跑。</li>
+<li><strong>采集异常（会压低覆盖面）</strong>：A 级组合查询（embodied navigation / vision-language navigation / spatial reasoning / robot world model / GNSS）<strong>HTTP 429</strong> 失败；GitHub 的 GNSS 查询 <strong>403 限流</strong>。因此今天的 A 级与 C 级“零新增”部分是采集结果，不能读成方向停滞。</li>
+<li><strong>医疗过滤</strong>：本轮没有论文候选，因此<strong>无需过滤医疗/生物医学条目</strong>，也不存在被剔除的医疗噪声。</li>
+<li><strong>媒体</strong>：无新增论文，未触发图表生成；<code>media.json</code> 为空（<code>papers={}</code>），网页论文区显示“今日无新增论文”，重点转向仓库区。</li>
+<li><strong>一句话结论</strong>：今天没有可读的新论文，唯一有分量的新增是 MoMo（多伦多大学）的官方代码。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2></div>
+  <div class="grid"><p class="muted">今日无新增论文：22 篇候选均已在近期日报展示，按去重规则过滤；今日重点见下方仓库/项目与简报。</p></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/emran-Automation-Techlead/geometry-foundation-lab">emran-Automation-Techlead/geometry-foundation-lab</a></strong><div>Geometry Foundation Lab: classical SfM, self-supervised depth, and point tracking on synthetic data, with honest scaling studies.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-06 · score 12 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：computer-vision, gradio, monocular-depth-estimation, point-tracking, pytorch</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/lulu-yunze/MoMo">lulu-yunze/MoMo</a></strong><div>Official codebase for MoMo: Incremental Motion Modelling for Efficient Monocular 4D Gaussian Reconstruction.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-06 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/DSIMETRIC/offline-4d-reconstruction">DSIMETRIC/offline-4d-reconstruction</a></strong><div>Scalable offline 4D scene reconstruction and ground-truth generation framework for autonomous driving, targeting multi-sensor fusion, SLAM, ego-motion estimation, dynamic scene reconstruction, Gaussian Splatting, and uncertainty-aware geom…</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-01 · score 14 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Leng-mx/reconstruction-atlas">Leng-mx/reconstruction-atlas</a></strong><div>An interactive weekly atlas of 3D and 4D reconstruction terms and a timeline of 3D Gaussian Splatting papers.</div></div>
+  <div><div class="meta">HTML · ★ 0 · 更新 2026-12-06 · score 12 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-04 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/shenghaotu81-droid/shenghaotu81-droid">shenghaotu81-droid/shenghaotu81-droid</a></strong><div>Robotics &amp; AI undergraduate @ HKUST-GZ — embodied AI, visual navigation, C++ / ROS 2.</div></div>
+  <div><div class="meta">★ 1 · 更新 2026-12-06 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/All-3R-SLAM-in-this-Repo">3D-Vision-World/All-3R-SLAM-in-this-Repo</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 299 · 更新 2026-12-04 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/159-l/TRACE-supplement">159-l/TRACE-supplement</a></strong><div>Supplementary material for TRACE: observation evidence graphs for feedforward 4D Gaussian reconstruction.</div></div>
+  <div><div class="meta">★ 0 · 更新 2026-12-06 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div></div>
+  <details class="repo-more"><summary>还有 6 个候选仓库</summary><div class="repo-list repo-list-muted"><div class="repo">
+  <div><strong><a href="https://github.com/Lyudmira/kruppa-offcenter-foundation-models">Lyudmira/kruppa-offcenter-foundation-models</a></strong><div>Calibration-free full-K Kruppa principal-point recovery and off-center intrinsic mismatch ablations on 3D foundation models</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-04 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/TingdeLiu/tingdeliu.github.io">TingdeLiu/tingdeliu.github.io</a></strong><div>Research notes on embodied AI, vision-language navigation, and robot learning — paper surveys, in-depth readings, and engineering practice.</div></div>
+  <div><div class="meta">Python · ★ 163 · 更新 2026-12-06 · score 8 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：ai-agent, chinese, embodied-ai, english, multimodal-learning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/chang-xinhai/Awesome-Embodied-3DV">chang-xinhai/Awesome-Embodied-3DV</a></strong><div>A curated map of 3D/4D perception, reconstruction, generation, simulation-ready assets, and world models for embodied AI.</div></div>
+  <div><div class="meta">Python · ★ 17 · 更新 2026-12-06 · score 6 · A层 · Robotic Foundation Models / VLA</div><div class="meta">Topics：3d-generation, 3d-reconstruction, 3d-vision, awesome-list, computer-vision</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Shawnjx/awesome-embodied-navigation">Shawnjx/awesome-embodied-navigation</a></strong><div>Curated papers on embodied navigation: UAV target search, aerial/ground VLN, ObjectNav, spatial intelligence, world models, and more. Powered by AeroNav Papers.</div></div>
+  <div><div class="meta">★ 4 · 更新 2026-12-06 · score 6 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：awesome, awesome-list, embodied-ai, embodied-navigation, objectnav</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/guozhihuan01-hash/embodied-nav-papers">guozhihuan01-hash/embodied-nav-papers</a></strong><div>Auto-updated list of embodied navigation papers from arXiv (2024–Now)</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-06 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/xiaoxu819/Awesome-Audio-Visual-Navigation">xiaoxu819/Awesome-Audio-Visual-Navigation</a></strong><div>A curated, reproducible bilingual (EN/ZH) literature corpus, normalized BibTeX, open-source code &amp; dataset index (G01-G62), structured evidence base, and paper archive (297 papers, 1997-2026) for Embodied Audio-Visual Navigation (AVN).</div></div>
+  <div><div class="meta">HTML · ★ 1 · 更新 2026-12-04 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：audio-visual-navigation, awesome-list, bibtex, embodied-ai, multimodal-navigation</div></div>
+</div></div></details>
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
