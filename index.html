@@ -32,7 +32,7 @@
 <li><strong>HS-CVR（A，score 7）</strong>：冻结 VLM + 冻结 SVC 世界模型；假设引导搜索 + 反事实 MOVE/HOLD 证据评分。SAT-Real 71.33（InternVL3-14B）对 MindJourney 66.7、AVIC 68.0；RefS-Bench 43.83 对 40.30 / 38.97，且最终只保留 1,622 个生成视角槽（MindJourney 9,009）。</li>
 <li><strong>AeroWAM（A，score 7）</strong>：Cosmos-Predict2 2B DiT，联合去噪「动作块 + 终止信号 + 未来观测/位姿」；IndoorUAV-VLA 成功率 64.15% 对 WorldVLN 41.76（+22.39 pp），VLN 未见集 31.33% 对 IndoorUAV-Agent 5.06（+26.27 pp）；蒸馏 + TensorRT 后在 Jetson Orin NX 上 755 ms（约 1.3 Hz）、4.5 GB。</li>
 <li><strong>PreFlight（A，score 7）</strong>：冻结 VLA + 工具接地的空间参考，绕开重训。10-pair 汇总 94.4% / 52.4% / 75.0%，但与同一 checkpoint 的严格配对比只有 50.4% vs 49.6%（RoboTwin）、32.3% vs 31.3%（RoboCasa365），作者自己承认单轮差异落在基线随机性内；真正可迁移的发现是 oracle 诊断：16 个原生失败状态重采样 6 次可救回 10 个（62.5%）。</li>
-<li><strong>媒体</strong>：见文末「媒体」与最终回复；本轮 S/A 四篇按 arXiv 官方 HTML 抽图，C 级两篇按同流程生成。</li>
+<li><strong>媒体</strong>：6/6 篇成功。GeoCompass 1 张、PreFlight 2 张（arXiv 官方 HTML 图），AeroWAM 2 张、HS-CVR 6 张（HTML 图 + 缓存），VectorReLoc 5 张（PDF 内嵌图，已剔除 1 张低对比夜间图），GNSS 欺骗 2 张 PDF 页面预览。首次用系统 Python 运行时缺 PyMuPDF/numpy（<code>missing_dependency</code>），改用本地 <code>~/.venvs/slam3d-media</code> 后重跑成功；VectorReLoc 第一次 PDF 下载超时，第二次重试成功。所有 WebP 已做亮度/对比度/颜色数检查，无空白或全黑图。</li>
 </ul></section>
 <section class="section" id="papers">
   <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 8 篇候选中按 S/A 层级与评分推荐前 6 篇；靠后候选不在网页中展开。</p></div>
