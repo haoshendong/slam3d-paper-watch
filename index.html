@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
-  <title>Daily Paper Reader 2026-12-09</title>
+  <title>Daily Paper Reader 2026-12-10</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -12,114 +12,101 @@
 </head>
 <body>
 <a class="skip-link" href="#content">跳到内容</a>
-<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-12-09/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<header class="top"><div class="wrap nav"><strong><a href="index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="daily/2026-12-10/index.html">今日</a><a href="archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
 <main class="wrap" id="content">
 
 <section class="hero">
   <div class="hero-copy">
-    <div class="meta">静态网页 · 2026-12-09</div>
+    <div class="meta">静态网页 · 2026-12-10</div>
     <h1>可靠状态估计与空间智能每日论文阅读</h1>
     <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
-    <div class="links"><a class="btn" href="daily/2026-12-09/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
+    <div class="links"><a class="btn" href="daily/2026-12-10/index.html">当日固定页</a><a class="btn" href="archive/index.html">查看归档</a></div>
   </div>
-  <div class="stats"><span class="stat">候选论文：22</span><span class="stat">推荐论文：7</span><span class="stat">新论文：22</span><span class="stat">仓库：1</span><span class="stat">新仓库：1</span></div>
+  <div class="stats"><span class="stat">候选论文：8</span><span class="stat">推荐论文：6</span><span class="stat">新论文：8</span><span class="stat">仓库：9</span><span class="stat">新仓库：1</span></div>
 </section>
 <section class="section brief"><h2>今日概览</h2><ul>
-<li><strong>重复过滤</strong>：<code>papers_seen_filtered=0</code>，22 篇候选全部 <code>is_new=true</code>，本轮没有历史重复被剔除。</li>
-<li><strong>医疗过滤</strong>：主动排除 3 篇——<code>2612.08003</code>（脑部 CT/MR 跨模态合成）、<code>2612.08093</code>（遗传性痉挛截瘫肉毒素后步态）、<code>2612.08719</code>（腕部 PPG 心率预测区间）。</li>
-<li><strong>采集链路</strong>：arXiv API 4 条查询全部失败、GitHub 5 条失败（403/SSL），22 篇候选来自 RSS 兜底；今天某方向「零新增」是采集缺口，不是方向停滞。</li>
-<li><strong>今天的主线是「哪些量该被当成给定量，哪些该被当成估计量」</strong>。CamLoop4D 把相机位姿从「下游再估一遍」改成「两段共享同一个 Plücker 张量」；GeoSem4D 把历史运动外推从「无条件信任」改成「四项证据门控 + 有界修正」；EgoRecall 则说明当查询必须依赖「什么时候、从哪看到」时，现有记忆系统的覆盖率只有 68%。三篇合起来正好对应我们关心的三个位置：位姿接口、时序先验、空间记忆。</li>
-<li><strong>CamLoop4D（S，score 15）</strong>：冻结 AC3D 生成 + 4D Gaussian 重建共用轨迹；iPhone 匹配输入 16.41 dB（+0.52 over SoM、+0.19 over MoSca），生成场景相机跟随 ATE 0.024 m 对串行式 Free4D 0.112 m；单卡 RTX 3090 约 40 分钟/80 帧、回放 20 fps。最有价值的附带产物是位姿扰动曲线：0.02 m 损失 &lt;0.05 dB、0.10 m 掉到 15.74 dB、0.20 m 掉到 14.39 dB。</li>
-<li><strong>GeoSem4D（A，score 8）</strong>：UAV3D 协作 0.810 mAP / 0.829 NDS / 0.879 AMOTA（基线 0.720/0.746/0.810），mAOE 0.121→0.039；可靠性由「关联置信度 + 深度支持 + 语义存在 + 自由空间矛盾」四项证据组成，再乘到 gate 上做 tanh 限幅修正。</li>
-<li><strong>EgoRecall（A，score 7）</strong>：2.25M 条带时间戳查询、183 个 ScanNet++ 场景、65% 查询在提问时目标已不可见；最强完整系统 F1 仅 14.1，记忆覆盖率 68.3%，可见目标 16.8 掉到记忆目标 11.8。</li>
-<li><strong>OrchardWorld-Sim（A，score 8）</strong>：仿真农业决策层，15.4M 动作条件世界模型 + Platt 校准 + 阈值弃权，闭环成功率 33.1%→56.4%、接触率 61.6%→37.4%；全部为仿真，未做 sim-to-real。</li>
-<li><strong>媒体</strong>：7/7 成功。S/A 四篇用 arXiv 官方 HTML 语义图（1165×386 ~ 1800×1425）；CamLoop4D 首次 PDF 下载超时导致 0 图，已单篇重跑修复。B 级三篇因 <code>torch/numpy/doclayout-yolo</code> 不可用、PaperCropper 未启用，退回 PDF 内嵌位图，已核验非空白。</li>
+<li><strong>重复过滤</strong>：<code>papers_seen_filtered=0</code>，8 篇候选全部 <code>is_new=true</code>，无历史重复剔除。</li>
+<li><strong>医疗过滤</strong>：0 篇。本轮候选集中在 VLM 空间推理、无人机导航、VLA 测试时引导与 GNSS 定位，没有命中医疗/生物医学场景。</li>
+<li><strong>今天的主线是「哪些量该当给定量、哪些该当估计量，以及证据跟什么对照」</strong>。GeoCompass 把相机内外参同时当作输入模态和预测目标，并用同一套接口在「有相机」与「无相机」之间切换；HS-CVR 要求每条生成视角都配一条「相机不动（HOLD）」的对照，才允许它进入最终答题；PreFlight 的严格配对比 10-pair 汇总数字几乎打平（50.4% vs 49.6%），把「测试时引导到底有没有用」重新变成开放问题；AeroWAM 则把「子指令是否完成」从隐式假设改成显式预测的终止量。</li>
+<li><strong>GeoCompass（S，score 11）</strong>：Qwen2-1.5B 骨干、双专家（语义 + 几何）+ 9 维相机 token；同样用 VSI-590K 问答数据，VSI-Bench 52.2 对 G2VLM-2B 微调版 37.4（+14.8），RE-VSI 47.4 对 30.7（+16.7），且两个分数都在<strong>推理时不给相机</strong>的条件下取得；消融 CE-only 43.60 → VG+CE 52.20（+8.6）。</li>
+<li><strong>HS-CVR（A，score 7）</strong>：冻结 VLM + 冻结 SVC 世界模型；假设引导搜索 + 反事实 MOVE/HOLD 证据评分。SAT-Real 71.33（InternVL3-14B）对 MindJourney 66.7、AVIC 68.0；RefS-Bench 43.83 对 40.30 / 38.97，且最终只保留 1,622 个生成视角槽（MindJourney 9,009）。</li>
+<li><strong>AeroWAM（A，score 7）</strong>：Cosmos-Predict2 2B DiT，联合去噪「动作块 + 终止信号 + 未来观测/位姿」；IndoorUAV-VLA 成功率 64.15% 对 WorldVLN 41.76（+22.39 pp），VLN 未见集 31.33% 对 IndoorUAV-Agent 5.06（+26.27 pp）；蒸馏 + TensorRT 后在 Jetson Orin NX 上 755 ms（约 1.3 Hz）、4.5 GB。</li>
+<li><strong>PreFlight（A，score 7）</strong>：冻结 VLA + 工具接地的空间参考，绕开重训。10-pair 汇总 94.4% / 52.4% / 75.0%，但与同一 checkpoint 的严格配对比只有 50.4% vs 49.6%（RoboTwin）、32.3% vs 31.3%（RoboCasa365），作者自己承认单轮差异落在基线随机性内；真正可迁移的发现是 oracle 诊断：16 个原生失败状态重采样 6 次可救回 10 个（62.5%）。</li>
+<li><strong>媒体</strong>：见文末「媒体」与最终回复；本轮 S/A 四篇按 arXiv 官方 HTML 抽图，C 级两篇按同流程生成。</li>
 </ul></section>
 <section class="section" id="papers">
-  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 22 篇候选中按 S/A 层级与评分推荐前 7 篇；靠后候选不在网页中展开。</p></div>
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 8 篇候选中按 S/A 层级与评分推荐前 6 篇；靠后候选不在网页中展开。</p></div>
   <div class="grid"><article class="card">
-  <a class="thumb" href="papers/arxiv-2612.08009/index.html"><img src="assets/media/2026-12-09/arxiv-2612.08009/fig-001.webp" alt="CamLoop4D: Controllable 4D Scene Generation by Closing the Camera Loop between Generation and Reconstruction" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2612.08009/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">CamLoop4D：用同一条 Plücker 轨迹把生成与重建扣成一个环</span><span class="lang lang-en lang-inline" data-lang="en">CamLoop4D: Controllable 4D Scene Generation by Closing the Camera Loop between Generation and Reconstruction</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 15 · S层 · 3D/4D Spatial Perception · cs.GR, eess.IV</div>
+  <a class="thumb" href="papers/arxiv-2612.13697/index.html"><img src="assets/media/2026-12-10/arxiv-2612.13697/fig-001.webp" alt="GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.13697/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GeoCompass：把相机几何同时当作输入模态与预测目标的几何 VLM</span><span class="lang lang-en lang-inline" data-lang="en">GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-09 · score 11 · S层 · 3D/4D Spatial Perception · cs.CV</div>
   <div class="meta">内容级别：完整单篇海报</div>
-  <div class="meta">作者：Hao Li, Junhao Chen</div>
-  <span class="score">评分 15/10</span>
-  <div class="tags"><span class="tag">4D 生成</span><span class="tag">共享位姿接口</span><span class="tag">3D Gaussian</span><span class="tag">混合运动基</span><span class="tag">误差预算</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「生成时指定的位姿」直接交给重建端，iPhone 匹配输入 16.41 dB（+0.52 over SoM），几何自一致 Cam-ATE 0.024 m 对 Free4D 0.112 m；代价是运动状态约 240 MB（SoM 约 3 MB），且关节型场景仍输给 MoSca。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从一句文本或一张图生成动态 3D 场景，并让相机严格按用户指定轨迹运动，是图形学长期目标。现有流水线把视频生成器和 4D 重建器串起来，中间夹一次位姿估计，估计误差会和生成伪影叠加。CamLoop4D 改成生成-重建协同设计：相机条件视频扩散模型与 4D Gaussian 重建器消费同一个 Plücker 轨迹张量，从结构上去掉位姿重估，且该接口与具体生成器无关。重建侧提出混合运动基：6 个固定 se(3) 刚体生…</p><p class="lang lang-en lang-block" data-lang="en">Generating dynamic 3D scenes with coherent geometry and motion from a text prompt or a single image, under user-specified camera trajectories, is a long-standing goal in computer graphics content creation. Exi…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08009">abs</a><a href="https://arxiv.org/pdf/2612.08009">PDF</a><a href="papers/arxiv-2612.08009/index.html">完整单篇海报</a></div>
+  <div class="meta">作者：Yunshan Li, Runyi Yang, Qiaoyu Zhu, Zihao Yan</div>
+  <span class="score">评分 11/10</span>
+  <div class="tags"><span class="tag">相机几何接口</span><span class="tag">几何 VLM</span><span class="tag">双专家 MoT</span><span class="tag">可学习相机 query</span><span class="tag">几何监督</span><span class="tag">空间推理</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：用一份 9 维相机 token 把「重建」和「空间问答」接到同一套几何约定上；同样用 VSI-590K 数据，VSI-Bench 52.2 对 G2VLM-2B 微调版 37.4（+14.8），RE-VSI 47.4 对 30.7（+16.7），而这两个分数都是在推理时不给相机的条件下得到的；代价是室外与紧角度位姿仍弱，自建端侧基准上还输给通用 2B 模型。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">一张图像记录的是三维场景的投影，因此物体在图像中的表观位置和尺寸同时取决于场景结构与相机配置。视角几何由此为「重建场景」和「推理空间关系」提供了共同参照。作者提出 GeoCompass：一个相机感知的几何视觉语言模型，把相机几何同时作为输入模态和预测目标。专用相机编码器把给定的相机参数整合进多模态表示，相机 token 通过共享注意力与几何、语义特征交互；联合的几何-语言学习把相机估计与深度、三维场景结构耦合起来，…</p><p class="lang lang-en lang-block" data-lang="en">An image records a projection of a three-dimensional scene, so the apparent positions and sizes of objects depend jointly on scene structure and camera configuration. Viewing geometry therefore provides a comm…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.13697">abs</a><a href="https://arxiv.org/pdf/2612.13697">PDF</a><a href="papers/arxiv-2612.13697/index.html">完整单篇海报</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="papers/arxiv-2612.08044/index.html"><img src="assets/media/2026-12-09/arxiv-2612.08044/fig-001.webp" alt="OrchardWorld-Sim: Physics-Grounded Action-Conditioned World Models for Robotic Apple Harvesting in Digital Orchards" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2612.08044/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">OrchardWorld-Sim：在数字果园里学「这一把该不该抓」的动作条件世界模型</span><span class="lang lang-en lang-inline" data-lang="en">OrchardWorld-Sim: Physics-Grounded Action-Conditioned World Models for Robotic Apple Harvesting in Digital Orchards</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 8 · A层 · Robotic Foundation Models / VLA · cs.RO</div>
+  <a class="thumb" href="papers/arxiv-2612.13006/index.html"><img src="assets/media/2026-12-10/arxiv-2612.13006/fig-001.webp" alt="HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.13006/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">HS-CVR：用世界模型做「假设引导搜索 + 反事实视角精修」的测试时空间推理</span><span class="lang lang-en lang-inline" data-lang="en">HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-08 · score 7 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.CV</div>
   <div class="meta">内容级别：半海报</div>
-  <div class="meta">作者：Ranjan Sapkota, Konstantinos I. Roumeliotis</div>
-  <span class="score">评分 8/10</span>
-  <div class="tags"><span class="tag">动作条件世界模型</span><span class="tag">不确定性弃权</span><span class="tag">反事实对照</span><span class="tag">物理仿真</span><span class="tag">决策层</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：仿真里 20,394 条干预决策训一个 15.4M 动作条件世界模型，校准后闭环成功率 56.4%（基线 33.1%）、接触率 37.4%（基线 61.6%），并给出同一状态 checkpoint 反事实对照（横向动作只在 14.6% 状态下最优）；作者明确全部为仿真、未做 sim-to-real。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">机器人采苹果的瓶颈不只是检测：果实脱蒂不确定、枝条柔顺运动会反推、叶幕遮挡、机械臂与树冠的有害接触，都让「看得见」不等于「抓得着」。在真实果园反复采集同一树冠状态下的多种物理结果成本高、受季节限制且难以安全复现。作者提出 OrchardWorld-Sim：在 OrchardBench（NVIDIA Newton / MuJoCo-Warp 物理）里用随机动作与 checkpoint 恢复轨迹生成 RGB-D、机器人…</p><p class="lang lang-en lang-block" data-lang="en">Robotic apple harvesting is constrained not only by fruit detection but also by uncertain detachment, compliant branch motion, foliage occlusion, and potentially harmful robot--canopy interaction. Collecting s…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08044">abs</a><a href="https://arxiv.org/pdf/2612.08044">PDF</a><a href="papers/arxiv-2612.08044/index.html">半海报</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="papers/arxiv-2612.08119/index.html"><img src="assets/media/2026-12-09/arxiv-2612.08119/fig-001.webp" alt="GeoSem4D: Enhancing Spatiotemporal Collaborative Multi-Agent Perception via Geometry-Semantic Evidence" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2612.08119/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GeoSem4D：用几何-语义证据决定「哪里补框、何时信历史运动」</span><span class="lang lang-en lang-inline" data-lang="en">GeoSem4D: Enhancing Spatiotemporal Collaborative Multi-Agent Perception via Geometry-Semantic Evidence</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 4 · A层 · Robust State Estimation / Uncertainty · cs.CV, cs.AI</div>
-  <div class="meta">内容级别：半海报</div>
-  <div class="meta">作者：Jirong Zha, Pengyang Su, Jiarui Zhang, Chun Yuan</div>
-  <span class="score">评分 8/10</span>
-  <div class="tags"><span class="tag">协作感知</span><span class="tag">可靠性门控</span><span class="tag">有界状态修正</span><span class="tag">几何-语义先验</span><span class="tag">BEV</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：UAV3D 上 0.810 mAP / 0.829 NDS / 0.879 AMOTA（对 UAV3D 的 0.720/0.746/0.810），mAOE 从 0.121 降到 0.039；消融显示几何证据单项贡献最大（mAP +7.8%），但论文未报推理延迟，代码地址当前 404。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">协作多智能体感知能互补视角，但空间 grounding 不完整、历史运动预测不可靠，会同时限制漏检恢复与时序一致性。GeoSem4D 用几何-语义先验回答两个问题：在哪里恢复漏检目标、何时信任历史运动。几何-语义 grounding（GSG）把标定后的几何先验与语义特征对齐到共享 BEV，做有的放矢的漏检恢复，并用「是否带来新增覆盖」的效用监督；证据门控时序修正（EGTR）用深度一致性、语义存在概率、自由空间矛盾等…</p><p class="lang lang-en lang-block" data-lang="en">Collaborative multi-agent perception integrates complementary observations for 3D detection and tracking, yet incomplete spatial grounding and unreliable historical motion predictions limit object recovery and…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08119">abs</a><a href="https://arxiv.org/pdf/2612.08119">PDF</a><a href="papers/arxiv-2612.08119/index.html">半海报</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="papers/arxiv-2612.08017/index.html"><img src="assets/media/2026-12-09/arxiv-2612.08017/fig-001.webp" alt="EgoRecall: 3D Visual Grounding from Streaming Egocentric Observations" loading="lazy"></a>
-  <h3><a href="papers/arxiv-2612.08017/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">EgoRecall：只能看「走过的路」时，3D 视觉 grounding 还剩多少分</span><span class="lang lang-en lang-inline" data-lang="en">EgoRecall: 3D Visual Grounding from Streaming Egocentric Observations</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 3 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.CV</div>
-  <div class="meta">内容级别：半海报</div>
-  <div class="meta">作者：Hou In Ivan Tam, Manolis Savva</div>
+  <div class="meta">作者：Jiaqi Wei, Long Qian, Bingke Zhu, Yingying Chen</div>
   <span class="score">评分 7/10</span>
-  <div class="tags"><span class="tag">流式 3D grounding</span><span class="tag">空间记忆</span><span class="tag">第一视角</span><span class="tag">基准数据集</span><span class="tag">时序指代</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：2.25M 条带时间戳的查询、183 个 ScanNet++ 场景、65% 查询在提问时目标不可见；最强完整系统 F1 仅 14.1（选择 F1 22.2、记忆覆盖率 68.3%），可见目标 16.8 掉到记忆目标 11.8，说明「存不下」和「选不对」是两个独立瓶颈。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">现有 3D 视觉 grounding（3DVG）几乎都假设查询前已经拿到完整场景。作者提出流式第一视角 3D grounding：智能体只能用查询时刻之前的局部观测历史来解析指代，查询可能依赖「什么时候、以什么视角看到过」以及物体间的相对结构，目标甚至可能早已离开视野。EgoRecall 是首个该任务的基准：在 ScanNet++ 的 183 个室内场景上，沿采集轨迹光栅化标注几何得到逐帧可见性记录，再用一个 22…</p><p class="lang lang-en lang-block" data-lang="en">We introduce streaming egocentric 3D visual grounding, where an agent resolves referring expressions using only the partial observation history available at query time. Unlike conventional 3DVG, which assumes…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08017">abs</a><a href="https://arxiv.org/pdf/2612.08017">PDF</a><a href="papers/arxiv-2612.08017/index.html">半海报</a></div>
+  <div class="tags"><span class="tag">测试时扩展</span><span class="tag">世界模型</span><span class="tag">反事实对照</span><span class="tag">假设引导搜索</span><span class="tag">空间推理基准</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：每条想象出来的视角都必须配一条「同前缀、相机不动」的对照，只有能改变答案似然的视角才准进入最终答题；SAT-Real 71.33 对 MindJourney 66.7，RefS-Bench 43.83 对 40.30，而最终图像槽从 9,009 降到 1,622。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉语言模型借助世界模型合成新视角来增强空间推理，但现有方法仍面临两个问题：探索时该看哪里，以及生成的观测该如何用。作者提出 HS-CVR，一个把「假设引导的视觉探索」与「反事实视角精修」结合的测试时扩展框架。前者显式维护竞争性空间假设，优先选择能区分这些假设的相机动作；后者用配对的「相机移动 / 相机不动」观测，评估并精修生成视角对特定空间关系的支持度。作者另提出 RefS-Bench，系统评测真实视角变化下的组…</p><p class="lang lang-en lang-block" data-lang="en">Vision-language models (VLMs) have enhanced spatial reasoning by leveraging world models to synthesize novel views. However, existing methods still face challenges in determining what to observe during visual…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.13006">abs</a><a href="https://arxiv.org/pdf/2612.13006">PDF</a><a href="papers/arxiv-2612.13006/index.html">半海报</a></div>
 </article>
 <article class="card">
-  <a class="thumb" href="https://arxiv.org/abs/2612.08116"><img src="assets/media/2026-12-09/arxiv-2612.08116/fig-001.webp" alt="SplatSound: Synchronized Audio-Visual Scenes with 3D Gaussian Splatting" loading="lazy"></a>
-  <h3><a href="https://arxiv.org/abs/2612.08116"><span class="lang lang-zh lang-inline" data-lang="zh">SplatSound：把 3DGS 重建出来的高斯点云直接当声学几何用</span><span class="lang lang-en lang-inline" data-lang="en">SplatSound: Synchronized Audio-Visual Scenes with 3D Gaussian Splatting</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 14 · B层 · Neural Rendering / 3DGS / NeRF · cs.CV, cs.AI, cs.SD</div>
+  <a class="thumb" href="papers/arxiv-2612.12981/index.html"><img src="assets/media/2026-12-10/arxiv-2612.12981/fig-001.webp" alt="AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.12981/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">AeroWAM：把「子指令是否走完」显式预测出来的长程无人机视觉语言导航</span><span class="lang lang-en lang-inline" data-lang="en">AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-08 · score 7 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Yucong Wang, Zichen Yan, Yichao Gao, Rui Huang</div>
+  <span class="score">评分 7/10</span>
+  <div class="tags"><span class="tag">空中 VLN</span><span class="tag">世界动作模型</span><span class="tag">终止预测</span><span class="tag">时序视觉记忆</span><span class="tag">端侧部署</span><span class="tag">模型蒸馏</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：动作块、终止信号、未来观测与位姿在同一个 DiT 里去噪，终止判断因此同时看到「飞过的」和「将要看到的」；IndoorUAV-VLA 成功率 64.15% 对 WorldVLN 41.76，VLN 未见集 31.33% 对 5.06%，蒸馏后在 Orin NX 上 755 ms。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">空中视觉语言导航为 UAV 自主性提供了新机会，但现有方法多聚焦开阔空间里的短程指令，在受限、杂乱环境中的长程指令上表现很差。作者提出 AeroWAM：一个带进度感知的世界动作模型。首先用紧凑的时序视觉记忆把历史观测压成带时间编码的视觉 token，与当前指令一起通过 cross-attention 条件化一个扩散 Transformer，生成「见过历史」的动作；其次在飞行动作之外联合预测终止信号与未来状态，使终止…</p><p class="lang lang-en lang-block" data-lang="en">Aerial vision-language navigation opens new opportunities for greater UAV autonomy. However, existing methods focus largely on short-horizon instructions in open spaces and perform poorly on long-horizon instr…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.12981">abs</a><a href="https://arxiv.org/pdf/2612.12981">PDF</a><a href="papers/arxiv-2612.12981/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="papers/arxiv-2612.12919/index.html"><img src="assets/media/2026-12-10/arxiv-2612.12919/fig-001.webp" alt="PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies" loading="lazy"></a>
+  <h3><a href="papers/arxiv-2612.12919/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">PreFlight：给冻结 VLA 加「阶段限定的空间参考」，以及它暴露出的对照问题</span><span class="lang lang-en lang-inline" data-lang="en">PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-08 · score 7 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Dongting Li, Zipeng Ye, Yuchen Xie</div>
+  <span class="score">评分 7/10</span>
+  <div class="tags"><span class="tag">测试时引导</span><span class="tag">冻结 VLA</span><span class="tag">空间参考</span><span class="tag">配对对照</span><span class="tag">oracle 上界</span><span class="tag">对照卫生</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：空间先验确实能改底层命令，但「什么时候该干预」才是瓶颈；10-pair 汇总 94.4% / 52.4% / 75.0% 与严格配对的 50.4% vs 49.6%（RoboTwin）、32.3% vs 31.3%（RoboCasa365）讲的是两个不同的故事，后者才是因果证据。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">视觉-语言-动作（VLA）策略提供了可复用的运动技能，但局部的空间选择——从哪里开始接近、什么时候结束修正动作——往往决定操作成败。作者提出 PreFlight：一个免训练接口，把智能体基于工具的空间推理与冻结 VLA 的动作采样耦合起来。PreFlight 把目标身份、任务阶段与动作索引编码成结构化参考，由策略特定的适配器在执行一段短动作前缀之前，把它翻译成空间代价函数或 waypoint 约束。该结构产生可审计…</p><p class="lang lang-en lang-block" data-lang="en">Vision-language-action (VLA) policies provide reusable motor skills, yet local spatial choices---specifically where to initiate an approach and when to terminate corrective motions---often govern manipulation…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.12919">abs</a><a href="https://arxiv.org/pdf/2612.12919">PDF</a><a href="papers/arxiv-2612.12919/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://arxiv.org/abs/2612.12930"><img src="assets/media/2026-12-10/arxiv-2612.12930/fig-001.webp" alt="VectorReLoc: Reliable Vectorized SD Map Visual Re-localization with Contrastive Feature Alignment" loading="lazy"></a>
+  <h3><a href="https://arxiv.org/abs/2612.12930"><span class="lang lang-zh lang-inline" data-lang="zh">VectorReLoc：向量化 SD 地图的可靠视觉重定位</span><span class="lang lang-en lang-inline" data-lang="en">VectorReLoc: Reliable Vectorized SD Map Visual Re-localization with Contrastive Feature Alignment</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-08 · score 11 · C层 · 纯 GNSS/INS / PPP-AR · cs.CV, cs.RO</div>
   <div class="meta">内容级别：简报式摘要</div>
-  <div class="meta">作者：Ellie L. Zhang, Callie C. Liao, Duoduo Liao</div>
+  <div class="meta">作者：Ziming Liu, Quanjie Xiang, Yun Wang, Yiting Wang</div>
+  <span class="score">评分 11/10</span>
+  <div class="tags"><span class="tag">SD 地图重定位</span><span class="tag">向量化地图</span><span class="tag">对比特征对齐</span><span class="tag">可靠性预测</span><span class="tag">GNSS 重尾噪声</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「栅格 BEV 匹配」换成「向量化地图 token 对齐」，并用对比学习把视觉地图特征拉到 RTK 地图一侧；nuScenes 1 m 召回 65.79% 对 SegLocNet 35.63%，Epos 1.36 m 对 3.76 m，重定位头在 J6M 上 2–5 ms。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">SD 地图广泛用于自动驾驶，但准确的 ego-centric SD 地图检索通常依赖昂贵的 RTK-GNSS 联合定位；低成本 GNSS 会带来米级、高方差的 3-DoF 位姿偏移，使检索到的局部地图错位并拖累下游规划控制。以往的视觉重定位方法多依赖稠密栅格化 BEV 表示，计算量大且容易被与道路几何无关的场景内容干扰。作者提出 VectorReLoc：首个直接在向量化 SD 地图与在线构建的向量化视觉地图之间对齐…</p><p class="lang lang-en lang-block" data-lang="en">Standard-definition (SD) maps are widely used in autonomous driving, but accurate ego-centric SD map retrieval typically relies on costly RTK-GNSS joint localization. In contrast, low-cost GNSS introduces mete…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.12930">abs</a><a href="https://arxiv.org/pdf/2612.12930">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://arxiv.org/abs/2612.12256"><img src="assets/media/2026-12-10/arxiv-2612.12256/page-001.webp" alt="Inferring GNSS Spoofing Parameters from Estimator Residual Sequences" loading="lazy"></a>
+  <h3><a href="https://arxiv.org/abs/2612.12256"><span class="lang lang-zh lang-inline" data-lang="zh">从估计器残差序列反演 GNSS 欺骗参数</span><span class="lang lang-en lang-inline" data-lang="en">Inferring GNSS Spoofing Parameters from Estimator Residual Sequences</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-08 · score 9 · C层 · 纯 GNSS/INS / PPP-AR · eess.SY, cs.IR, cs.RO</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Frederick Owusu-Ambrose, Parham Kebria, Abdul-Rauf Nuhu, Ahmad Mohammadi</div>
   <span class="score">评分 9/10</span>
-  <div class="tags"><span class="tag">3D Gaussian Splatting</span><span class="tag">空间音频</span><span class="tag">声学几何</span><span class="tag">多普勒</span><span class="tag">视听一致</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：用 3DGS 的 alpha 累积当声学遮挡、按路径做双耳传播，多普勒中位误差 ≤0.1 音分，树冠衰减 0.5–1.4 dB vs 实心墙约 20 dB，98 帧中 92 帧视听遮挡一致；只有合成场景 + 单个公园场景的 pilot 评测。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">3D Gaussian Splatting 能从普通视频重建出逼真场景，却不带空间音频。要让移动声源在重建场景里发声，需要同步的视听运动、多普勒频移、空间线索以及与几何相关的声传播。已有方法依赖学习到的声学表示、网格化处理或高斯场景里的空间音频生成，但没有直接把重建出的高斯 splat 当作路径传播的声学几何、面向可自由移动的听者。SplatSound 是一条自动化的视频到视听流水线：把手机/无人机/相机拍的单段视…</p><p class="lang lang-en lang-block" data-lang="en">3D Gaussian Splatting (3DGS) reconstructs photorealistic scenes from ordinary video but does not provide spatial audio. Rendering moving sound sources in reconstructed environments requires synchronized audio-…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08116">abs</a><a href="https://arxiv.org/pdf/2612.08116">PDF</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://arxiv.org/abs/2612.08726"><img src="assets/media/2026-12-09/arxiv-2612.08726/fig-001.webp" alt="AIR: Agentic Inverse Rendering of Indoor Lighting and Materials" loading="lazy"></a>
-  <h3><a href="https://arxiv.org/abs/2612.08726"><span class="lang lang-zh lang-inline" data-lang="zh">AIR：让视觉语言智能体与物理测量工具分工做室内逆渲染</span><span class="lang lang-en lang-inline" data-lang="en">AIR: Agentic Inverse Rendering of Indoor Lighting and Materials</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 4 · B层 · Neural Rendering / 3DGS / NeRF · cs.GR, cs.CV</div>
-  <div class="meta">内容级别：简报式摘要</div>
-  <div class="meta">作者：Chenyu Liu</div>
-  <span class="score">评分 6/10</span>
-  <div class="tags"><span class="tag">逆渲染</span><span class="tag">视觉语言智能体</span><span class="tag">光照与材质分离</span><span class="tag">室内场景</span><span class="tag">工具调用</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：VLM 智能体负责语义分区与灯具摆放、预置物理工具负责拟合，四个合成房间新光照 PSNR 平均比最强优化基线高 7.5 dB、比无工具智能体高 6.7 dB；评测仅四个合成室内场景，真实照片上的泛化未验证。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">一张房间照片只有在光源与材质被分开估计后才能重新打光。FIPT、IRIS 这类优化方法用固定规则选光源、把所有表面当不透明，遇到小灯、玻璃与半透明物体会失败。AIR 把工作分给视觉语言智能体和基于物理的测量工具：智能体从已知相机与房间网格的照片里圈出「同一材质」的区域，附上照片无法确定的属性（金属、玻璃、半透明、均匀），并放置光源；工具再拟合光强与材质及其不确定性。为分离光与反射率，工具主要在「声明为均匀」的区域拟…</p><p class="lang lang-en lang-block" data-lang="en">A photographed room can be relit only if its lights and materials are known separately. Optimization methods such as FIPT and IRIS choose the lights by fixed rules and treat every surface as opaque, and fail o…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08726">abs</a><a href="https://arxiv.org/pdf/2612.08726">PDF</a></div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://arxiv.org/abs/2612.08018"><img src="assets/media/2026-12-09/arxiv-2612.08018/fig-001.webp" alt="Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds" loading="lazy"></a>
-  <h3><a href="https://arxiv.org/abs/2612.08018"><span class="lang lang-zh lang-inline" data-lang="zh">DELPHI：用隐式位移场预测「看不见的那部分」4D 形变</span><span class="lang lang-en lang-inline" data-lang="en">Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds</span></a></h3>
-  <div class="meta">新论文 · 日期 2026-12-08 · score 3 · B层 · 3D/4D Spatial Perception · cs.CV</div>
-  <div class="meta">内容级别：简报式摘要</div>
-  <div class="meta">作者：Li-Xuan Peng, Po Yi Wu, Yu-Tsen Tsai, Tsung-Wei Ke, Min Sun</div>
-  <span class="score">评分 6/10</span>
-  <div class="tags"><span class="tag">4D 动力学</span><span class="tag">隐式位移场</span><span class="tag">amodal 预测</span><span class="tag">可变形物体</span><span class="tag">仿真基准</span></div>
-  <p class="insight"><strong>一句话工作总结：</strong>一句话：仿真基准 ADYTON 给十类可变形交互的全体积材料点轨迹，DELPHI 用视觉条件隐式位移场做 amodal 4D 预测，可见表面追平基线、未观测区退化很小；但全部证据来自仿真，真实传感器上的表现未验证。</p>
-  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从视觉预测可变形物体的 4D 动力学受两件事限制：缺少体素级稠密运动标注的数据集，以及基于点的方法无法预测传感器表面之外的部分。作者提出 ADYTON：一个大规模物理仿真基准，覆盖十类接触丰富的可变形交互，提供整个 3D 体积内材料点的真值轨迹，并带系统化的泛化测试。方法 DELPHI 是视觉条件隐式位移场，把空间查询与输入几何解耦，因此能从单目 RGB-D 做 amodal 预测。在 ADYTON 上，DELPH…</p><p class="lang lang-en lang-block" data-lang="en">Predicting 4D dynamics of deformable objects from vision is limited by datasets lacking dense volumetric motion labels and by point-based methods that cannot predict beyond sensor-observed surfaces. We introdu…</p></div>
-  <div class="links"><a href="https://arxiv.org/abs/2612.08018">abs</a><a href="https://arxiv.org/pdf/2612.08018">PDF</a></div>
+  <div class="tags"><span class="tag">GNSS 欺骗</span><span class="tag">估计器残差</span><span class="tag">逆问题可辨识性</span><span class="tag">无迹卡尔曼滤波</span><span class="tag">时序网络</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：残差不只是「报警信号」，它的时序形状里编码了欺骗参数；KITTI + UKF 上 LSTM 恢复阶跃偏置 RMSE 2.826 m（BTRF 4.226、Ridge 4.835），斜坡率 0.559 m/s（1.093 / 1.366），但前提是欺骗族、起始时刻与无攻击名义 GNSS 都已知。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">估计器残差广泛用于 GNSS 欺骗检测与完好性监测，但它能否支撑对欺骗过程参数的估计仍未被探索。作者把参数恢复写成「估计器诱导的逆问题」：用非线性递归估计器的有限残差轨迹作为观测，通过全局轨迹可分性与基于 Jacobian 的局部可辨识性、条件数来分析可恢复性；参数估计则用协方差加权非线性最小二乘的直接模型反演，以及传统回归与时序神经网络的监督学习两条路。在 KITTI 派生、用无迹卡尔曼滤波残差的欺骗轨迹上，实验…</p><p class="lang lang-en lang-block" data-lang="en">Estimator residuals are widely used for Global Navigation Satellite Systems spoofing detection and integrity monitoring in autonomous and connected vehicle localization, yet their capacity to support estimatio…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.12256">abs</a><a href="https://arxiv.org/pdf/2612.12256">PDF</a></div>
 </article></div>
 </section>
 <section class="section" id="repos">
@@ -128,10 +115,41 @@
     <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
   </div>
   <div class="repo-list"><div class="repo">
-  <div><strong><a href="https://github.com/Lasith-Damindu/rcmr-adaptive-autonomy-stack">Lasith-Damindu/rcmr-adaptive-autonomy-stack</a></strong><div>Edge autonomy for a Resource-Constrained Mobile Robot (RCMR) on Jetson Nano: Neural-ODE learned dynamics with MPPI control and online adaptation, sampling MPC path tracking, lidar SLAM, EKF fusion, autonomous navigation and TensorRT object…</div></div>
-  <div><div class="meta">新项目 · ★ 0 · 更新 2026-12-08 · score 6 · A-层 · Real-time / GPU Robotics Systems</div></div>
+  <div><strong><a href="https://github.com/MTMT0111/touchworld">MTMT0111/touchworld</a></strong><div>TouchWorld: Embodied interactive world model and active 2x3 LRA haptic navigation kit (ESP32-S3 + Python WorldCore + Three.js TwinUI)</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-08 · score 5 · A层 · Robotic Foundation Models / VLA</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-08 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/wikieden/embodied-navigation-vln">wikieden/embodied-navigation-vln</a></strong><div>具身导航 · VLN：从任务定义到长期空间记忆的图解讲义 + 可交互动画 + 代码 notebook</div></div>
+  <div><div class="meta">HTML · ★ 0 · 更新 2026-12-09 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/All-3R-SLAM-in-this-Repo">3D-Vision-World/All-3R-SLAM-in-this-Repo</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 300 · 更新 2026-12-08 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/mvp-ai-lab/SpatialArena">mvp-ai-lab/SpatialArena</a></strong><div>SpatialArena is an open arena for geometric foundation models: monocular depth networks, feed-forward 3D/4D reconstruction models, and vision–language models that predict geometry.</div></div>
+  <div><div class="meta">Python · ★ 31 · 更新 2026-12-09 · score 9 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：3d, 3dvision, computer-vision, vlm</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/TingdeLiu/tingdeliu.github.io">TingdeLiu/tingdeliu.github.io</a></strong><div>Research notes on embodied AI, vision-language navigation, and robot learning — paper surveys, in-depth readings, and engineering practice.</div></div>
+  <div><div class="meta">Python · ★ 164 · 更新 2026-12-09 · score 8 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：ai-agent, chinese, embodied-ai, english, multimodal-learning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Shawnjx/awesome-embodied-navigation">Shawnjx/awesome-embodied-navigation</a></strong><div>Curated papers on embodied navigation: UAV target search, aerial/ground VLN, ObjectNav, spatial intelligence, world models, and more. Powered by AeroNav Papers.</div></div>
+  <div><div class="meta">★ 4 · 更新 2026-12-09 · score 6 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：awesome, awesome-list, embodied-ai, embodied-navigation, objectnav</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/guozhihuan01-hash/embodied-nav-papers">guozhihuan01-hash/embodied-nav-papers</a></strong><div>Auto-updated list of embodied navigation papers from arXiv (2024–Now)</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-09 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
 </div></div>
-  
+  <details class="repo-more"><summary>还有 1 个候选仓库</summary><div class="repo-list repo-list-muted"><div class="repo">
+  <div><strong><a href="https://github.com/sumit-1/latent-town-memory">sumit-1/latent-town-memory</a></strong><div>Embodied agent in procedurally generated 3D towns: recurrent slot-memory world model + Qwen2.5-0.5B answering questions about its walk, and navigation from memory.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-07 · score 5 · A层 · Robotic Foundation Models / VLA</div></div>
+</div></div></details>
 </section>
 
 <footer>静态站点 · 每日自动生成</footer>
