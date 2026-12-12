@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-12</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：23</span><span class="stat">推荐论文：7</span><span class="stat">新论文：23</span><span class="stat">仓库：5</span><span class="stat">新仓库：1</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li><strong>新增论文 23 篇，历史重复过滤 0 篇</strong>；推荐 <strong>7 篇</strong>：<strong>S 1 / A 3 / A- 0 / B 2 / B- 1 / C 0</strong>。</li>
+<li><strong>医疗/生物医学方向排除 2 篇</strong>：2612.15574（多相机无标记步态分析，面向生物力学/康复评估）与 2612.17075（隐式神经表示做 3D CT 重建）。两篇均不进入重点、专项、译文或媒体推荐。</li>
+<li><strong>今日头条：FORM-HOI</strong>。43.6 小时、5,325 段、50 人、96 个物体的无标记 4D 人–物交互数据；对 18 相机 Vicon 的 9,474 帧评测，人体/物体表面误差 0.96 / 0.25 厘米；把数据加进下游方法后，人形策略成功率从 10.7% 跳到 78.3%。</li>
+<li><strong>分级有 4 处人工改判</strong>：FORM-HOI 由 A 上调 S（唯一同时覆盖 4D 数据、自动标注、物理可执行机器人轨迹）；3D Coding 由 robotic-foundation-models 改到 3D/4D 感知（是 3D 表征与评测方法学）；Splat2View 关键词分 15 偏高，按主线相关性下调到 B 级 6 分；G2Cal 定为 B- 观察（非 GNSS/SLAM 主线）。</li>
+<li><strong>S 级覆盖缺口</strong>：今天没有一条来自「几何基础模型 / 学习+几何优化 / 4D 场景重建」定向检索的结果，原因是 4 条 arXiv 查询全部 429。不要把这份 RSS 新投稿列表当成完整覆盖。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 23 篇候选中按 S/A 层级与评分推荐前 7 篇；靠后候选不在网页中展开。</p></div>
+  <div class="grid"><article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.15683/index.html"><img src="../../assets/media/2026-12-12/arxiv-2612.15683/fig-001.webp" alt="FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.15683/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">FORM-HOI：43.6 小时无标记 4D 人–物交互数据集，以及能落到人形机器人上的标注管线</span><span class="lang lang-en lang-inline" data-lang="en">FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 10 · S层 · 3D/4D Spatial Perception · cs.CV, cs.AI, cs.GR, cs.RO</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Daniel Zou, Shalin Jain, Xianghui Xie, Ziqiang Huang, Hang Qiu, Umar Iqbal, Jiefeng Li, Jingrui Yu, Aleksandr Efitorov, Xinghao Zhu, Huihua Zhao, Jan Kautz, Yan Chang, Soha Pouya, Stan Birchfield, Hesam Rabeti, Bowen Wen</div>
+  <span class="score">评分 10/10</span>
+  <div class="tags"><span class="tag">4D 人–物交互数据集</span><span class="tag">无标记动作捕捉</span><span class="tag">视觉基础模型融合</span><span class="tag">多视角位姿融合</span><span class="tag">6-DoF 物体轨迹</span><span class="tag">人形机器人重定向</span><span class="tag">物理仿真落地</span><span class="tag">跨域泛化</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：用「多视角基础模型预测 + 度量标定融合」替代标记点，得到 5,325 段 / 43.6 小时 4D HOI 数据；对标 Vicon 的 Chamfer 误差为人体 0.96 厘米、物体 0.25 厘米。把它加进现有方法后，InterDiff 的 JPE 从 16.63 降到 11.86 厘米，ObjectForesight 的 ADE 从 8.68 降到 3.06…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">FORM-HOI 用四台同步双目相机（每台两路 RGB，等效 8 个视角，帧间同步误差小于 100 微秒）在 3–4 米见方的室内区域采集了 5,325 个 episode、合计 43.6 小时、50 名受试者与 96 个日常物体（77 个类别、62 个动词）的全身人–物交互。标注完全不用标记点或穿戴传感器：每个视角先用 SAM3D-Body 预测 MHR 人体参数与 70 个 2D 关键点，把单目结果变换到同一度…</p><p class="lang lang-en lang-block" data-lang="en">Learning to reconstruct, forecast, and imitate human-object interactions (HOI) requires 4D data that records how both the person and the object move. Existing 4D HOI datasets, however, remain small, because th…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.15683">abs</a><a href="https://arxiv.org/pdf/2612.15683">PDF</a><a href="../../papers/arxiv-2612.15683/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.17181/index.html"><img src="../../assets/media/2026-12-12/arxiv-2612.17181/fig-001.webp" alt="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.17181/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">3D Coding：把 3D/4D 内容写成可执行程序——统一表述、评测与反事实核验</span><span class="lang lang-en lang-inline" data-lang="en">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 9 · A层 · 3D/4D Spatial Perception · cs.GR</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Junwei He, Hongbo Ma, Qinfeng Xiao, Jiakui Hu, Heyuan Li, Xiangchen Yin, Meng Luo, Runyi Yang, Liaoyuan Fan, Yapeng Mi, Song Wang, Yanjun Zhao, Yuanhao Su, Xiao Cui, Jie Huang, Zhe Cao, Dubing Chen, Sibo Wang, Shuangkang Fang, Guanting Dong, Guanyu Jiang, Rui Huang, Yiwu Zhong, Xiaoguang Han, Chenfanfu Jiang, Houqiang Li, Ping Luo, Marc Pollefeys, Luc Van Gool</div>
+  <span class="score">评分 9/10</span>
+  <div class="tags"><span class="tag">3D 表征综述</span><span class="tag">可执行程序表示</span><span class="tag">评测协议</span><span class="tag">反事实编辑</span><span class="tag">设计意图契约</span><span class="tag">RLVR</span><span class="tag">编码 agent</span><span class="tag">Code World Model</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：这是一份把「3D 内容 = 可执行代码」做成统一表述 + 评测语法的路线图；最有用的不是分类学，而是它给出的评测纪律——执行率、目标访问、lineage 分组、几何归一化、以及「编辑后设计意图是否还在」。关键数字：50 个语料 / 71 个 benchmark，只有 1/71 做了部分反事实检查；给 agent 真值测量能把 Chamfer 从 0.0150 压到 0…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">这篇综述处理一个正在分叉的领域：3D 生成模型能产出网格、辐射场和高斯泼溅，但这些输出缺少可编辑、可仿真、可制造的结构。作者把「3D coding」统一定义为「用可执行程序表示空间与动态内容，由宿主软件编译成几何、外观与行为」，并用一个统一公式把程序 P(S,θ)、执行器 E、可观测输出 (G,M,Σ) 串起来。覆盖范围包括草图/参数化 CAD、程序化几何、着色器、关节物理、交互场景、动画脚本与世界状态转移等八类表…</p><p class="lang lang-en lang-block" data-lang="en">Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents sp…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.17181">abs</a><a href="https://arxiv.org/pdf/2612.17181">PDF</a><a href="../../papers/arxiv-2612.17181/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.15629/index.html"><img src="../../assets/media/2026-12-12/arxiv-2612.15629/fig-001.webp" alt="OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.15629/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">OOD-Aware 联合预测与规划：用反事实负样本与重建误差判断「这个 plan–prediction 组合还能不能信」</span><span class="lang lang-en lang-inline" data-lang="en">OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 8 · A层 · Robust State Estimation / Uncertainty · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Yiran Zhang, Hui Shi, Shanhe Lou, Chen Lv</div>
+  <span class="score">评分 8/10</span>
+  <div class="tags"><span class="tag">OOD 检测</span><span class="tag">联合预测与规划</span><span class="tag">对比学习</span><span class="tag">重建误差</span><span class="tag">反事实样本</span><span class="tag">Stackelberg 博弈</span><span class="tag">扩散模型</span><span class="tag">闭环评测</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「这个候选 plan–prediction 组合是否在训练分布内」拆成两个可算的量——离反事实负样本有多远（对比相似度）、离 anchor 流形有多远（重建误差），两个阈值一起用作安全门控。聚合成功率 85.3%（对比 NN_MD 77.0%、LSTM_OP 73.0%），但 AV2-log replay 上 83.0% 仍低于 LSTM_OP 的 86.0%，且追…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">自动驾驶的联合预测–规划（PnP）通常在「干净、几乎无碰撞」的数据上训练，因此模型无法判断自己给出的候选组合是否落在训练分布内。本文用 Stackelberg 启发的序贯优化与扩散模型离线生成反事实联合 PnP 负样本（每个 anchor 8 个），编码器用对比损失把正样本与这些负样本在特征空间分开，解码器只用 anchor 训练重建。推理时把 (M+N)·O^L=384 个联合候选作为一个批次前向，先按重建误差…</p><p class="lang lang-en lang-block" data-lang="en">Data-driven approaches demonstrate significant potential in comprehending complex traffic scenarios and endowing driving with advanced intelligence. However, deploying agents trained exclusively on clean datas…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.15629">abs</a><a href="https://arxiv.org/pdf/2612.15629">PDF</a><a href="../../papers/arxiv-2612.15629/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.15836/index.html"><img src="../../assets/media/2026-12-12/arxiv-2612.15836/fig-001.webp" alt="FoosBench: A Real-Robot Adversarial Benchmark" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.15836/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">FoosBench：用一张真实桌上足球台做 VLA 的对抗、实时、无人值守评测</span><span class="lang lang-en lang-inline" data-lang="en">FoosBench: A Real-Robot Adversarial Benchmark</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 7 · A层 · Robotic Foundation Models / VLA · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Adidev Jhunjhunwala, Lorenzo De Sanctis, Richard D. Milvenan, Teo Maayan, Matthew P So, Abhishek Kishor, Jining Yang, Carina Flaxer, Nicholas Assaderaghi, George Wang, Eytan Abramowitz, Supanart Barnsongkit, Favour Oluwanifemi Atewologun, Leo Sun, Judah Goldfeder, Hod Lipson</div>
+  <span class="score">评分 7/10</span>
+  <div class="tags"><span class="tag">VLA 评测</span><span class="tag">真实机器人 benchmark</span><span class="tag">对抗对局</span><span class="tag">Elo 评分</span><span class="tag">实时性/延迟</span><span class="tag">语言条件任务</span><span class="tag">无人值守评测</span><span class="tag">数字孪生</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「实时、对抗、语言指令」三件事塞进一张真桌，用 Elo 给任意策略统一刻度，用 Simon Says 的对照组扣掉「不听指令也能得分」。关键数字：400 fps 双目、0.6 毫米球定位（15 m/s）、真机/仿真四分之一转 46.2/46.0 毫秒、12,222 局仿真 Elo、20 万+ 指令。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">现有 VLA 评测大多在仿真里、机器人独自工作、物体静止不动、指令来自固定清单，因此分数只说明「理想条件下」的表现。FoosBench 把评测搬到一张 ITSF 认证的桌上足球台：两侧各有一台独立机器人（每根杆 1 个旋转 + 1 个直线执行器，共 16 个伺服），400 fps 双目相机与 4 个麦克风、自动裁判与回球机让它可以长时间无人值守运行，另有一个用 Newton 搭建并经 16 项指标校准的数字孪生。评…</p><p class="lang lang-en lang-block" data-lang="en">Can vision-language-action (VLA) models act effectively in dynamic and strategic environments under real-time constraints? We present FoosBench, a benchmark built on a real foosball table with an independent r…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.15836">abs</a><a href="https://arxiv.org/pdf/2612.15836">PDF</a><a href="../../papers/arxiv-2612.15836/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://arxiv.org/abs/2612.16209"><img src="../../assets/media/2026-12-12/arxiv-2612.16209/fig-001.webp" alt="Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting" loading="lazy"></a>
+  <h3><a href="https://arxiv.org/abs/2612.16209"><span class="lang lang-zh lang-inline" data-lang="zh">Splat2View：把「从哪个视角看最值得」学成 3DGS 上的连续视角效用场</span><span class="lang lang-en lang-inline" data-lang="en">Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 6 · B层 · Neural Rendering / 3DGS / NeRF · cs.CV, cs.GR</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Kyumin Kim, Dohae Lee, Hanul Baek, Minseok Lee, Ho Jung Lee, Hayeon Kim, In-Kwon Lee</div>
+  <span class="score">评分 6/10</span>
+  <div class="tags"><span class="tag">3D Gaussian Splatting</span><span class="tag">视角效用场</span><span class="tag">主动视角选择</span><span class="tag">相机轨迹优化</span><span class="tag">VLM 偏好蒸馏</span><span class="tag">渲染可靠性</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：不给原图、不给位姿，只从优化后的 3DGS 属性推断「这个视角渲染可靠吗、目标物体看得清吗」，把两者合成一个可查询的场。关键数字：轨迹优化换 CEM 后规划内存 1,265.90→653.00 MB、耗时 165.80→46.06 s/scene（Table IV）。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">3DGS 资产导出后，下游往往拿不到重建时的训练图像与相机位姿，于是「哪个视角值得渲染/拍摄」只能靠反复渲染 RGB 再用图像质量模型（IQA/VLM）打分，代价随候选视角数累积。Splat2View 把一个场景的视角效用建模成连续场 VUF：TraceNet 从优化后的高斯属性前向预测「训练时这个高斯被观测到的痕迹」，用来估计渲染可靠性；IconNet 把视觉–语言模型的视角偏好蒸馏成方向性高斯表示，用来估计物体…</p><p class="lang lang-en lang-block" data-lang="en">We propose Splat2View, which models viewpoint utility in a reconstructed 3D Gaussian Splatting (3DGS) scene as a continuous Viewpoint Utility Field (VUF). VUF combines view-dependent rendering reliability and…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.16209">abs</a><a href="https://arxiv.org/pdf/2612.16209">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://arxiv.org/abs/2612.16564"><img src="../../assets/media/2026-12-12/arxiv-2612.16564/fig-001.webp" alt="VeriReconFormer: Primitive-Feature Decoupling with Explicit Topology and Length for B-Rep to CAD Sequence Reconstruction on the VeriBRep Dataset" loading="lazy"></a>
+  <h3><a href="https://arxiv.org/abs/2612.16564"><span class="lang lang-zh lang-inline" data-lang="zh">VeriReconFormer：把拓扑、尺度分离与序列长度显式写进 B-Rep→CAD 序列重建</span><span class="lang lang-en lang-inline" data-lang="en">VeriReconFormer: Primitive-Feature Decoupling with Explicit Topology and Length for B-Rep to CAD Sequence Reconstruction on the VeriBRep Dataset</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 6 · B层 · 3D/4D Spatial Perception · cs.GR</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Xiangxiang Wang, Jun Liu, Xun Cheng, Yongbin Yu, Kaiyi Xue, Jingye Cai</div>
+  <span class="score">评分 6/10</span>
+  <div class="tags"><span class="tag">B-Rep 到 CAD 序列</span><span class="tag">几何偏置注意力</span><span class="tag">并行序列解码</span><span class="tag">长度监督</span><span class="tag">可编辑性</span><span class="tag">参数化建模</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把「面该看谁、粗细特征怎么分开、序列该多长」三件事从「让网络自己学」改成显式架构偏置与监督信号。关键数字：过度生成 24.10%→0.18%（300K）/0.04%（1M），Feature 参数准确率 69.52%→80.81%，精确命令序列匹配 93.61%，体积 IoU 0.8158。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从 B-Rep 反推参数化 CAD 模型，本质是恢复「建模操作序列」，因为只有序列才让模型可编辑。现有序列生成器把三件事留给网络自己学：面与面之间该不该 attend 的拓扑结构、宏观基元与微观特征之间的尺度分离、以及序列该有多长。VeriReconFormer 把三者显式化：BRepFormer 在注意力分数里注入四种几何偏置（拓扑距离、欧氏距离、法向夹角、边凸性），并与一条独立的网格模态做门控早期融合 + 交叉…</p><p class="lang lang-en lang-block" data-lang="en">Recovering a parametric CAD model from its boundary representation means inferring the sequence of modelling operations behind a shape that stores only its final geometry, and that sequence is what makes a mod…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.16564">abs</a><a href="https://arxiv.org/pdf/2612.16564">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://arxiv.org/abs/2612.15894"><img src="../../assets/media/2026-12-12/arxiv-2612.15894/fig-001.webp" alt="Geometric Calibration for Phase-free Sensing: Correlation on Groups, Fusion on Graphs" loading="lazy"></a>
+  <h3><a href="https://arxiv.org/abs/2612.15894"><span class="lang lang-zh lang-inline" data-lang="zh">G2Cal：只用雷达回波，在群与图上同时校准节点位姿与钟差</span><span class="lang lang-en lang-inline" data-lang="en">Geometric Calibration for Phase-free Sensing: Correlation on Groups, Fusion on Graphs</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-11 · score 5 · B-层 · eess.SP, cs.LG</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Lorenzo Cazzella, Dario Tagliaferri, Matteo Matteucci</div>
+  <span class="score">评分 5/10</span>
+  <div class="tags"><span class="tag">分布式雷达</span><span class="tag">几何标定</span><span class="tag">钟差估计</span><span class="tag">群同步</span><span class="tag">图优化</span><span class="tag">无源校准</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>一句话：把标定误差写成已知变换（位姿=单站图像刚性移动，钟差=双站图包络平移），用相关 + 图上的鲁棒融合代替反复重建成像。关键数字：位置 219→96 mm（未训练）/65 mm（训练），钟差 731 ps→48 ps，算力 520→16 GFLOP，94% vs 44% 场景 &lt;20 cm。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">分布式感知要求节点之间的相对位置与钟差精确到分辨单元的一小部分，而机载定位与网络授时只能给到米级与几十纳秒。G2Cal 不用任何专用校准发射，只从雷达回波里同时估计两者：位姿误差对单站图像是一个刚性变换，钟差对双站图像是距离和坐标上的包络平移，两者都能用相关估计，再在传感器图上用鲁棒最小二乘做群同步融合。一个轻量残差网络从模型估计出发补偿相关特征的系统性偏差，可用真实标定或「完美同步图像」单独训练。在四节点随机布局…</p><p class="lang lang-en lang-block" data-lang="en">Distributed sensing in a wireless network requires the relative positions and clock offsets among nodes to be known to a fraction of the resolution cell, whereas on-board positioning and network timing provide…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.15894">abs</a><a href="https://arxiv.org/pdf/2612.15894">PDF</a></div>
+</article></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/1morshed1/slam-robustness-benchmark">1morshed1/slam-robustness-benchmark</a></strong><div>Reproducible robustness benchmark of classical, 3D Gaussian Splatting and foundation-model visual SLAM under image and depth corruption</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-11 · score 10 · B层 · Neural Rendering / 3DGS / NeRF</div><div class="meta">Topics：benchmark, computer-vision, gaussian-splatting, robotics, slam</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-11 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/3D-FM-Reshape-SLAM">3D-Vision-World/3D-FM-Reshape-SLAM</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 302 · 更新 2026-12-10 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/mvp-ai-lab/SpatialArena">mvp-ai-lab/SpatialArena</a></strong><div>SpatialArena is an open arena for geometric foundation models: monocular depth networks, feed-forward 3D/4D reconstruction models, and vision–language models that predict geometry.</div></div>
+  <div><div class="meta">Python · ★ 31 · 更新 2026-12-09 · score 9 · S层 · 3D/4D Spatial Perception</div><div class="meta">Topics：3d, 3dvision, computer-vision, vlm</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Ricky-S/which-way-is-up">Ricky-S/which-way-is-up</a></strong><div>[CVIS 2026] Which Way Is Up? Rotated Photos Silently Hurt Multi-View 3D Foundation Models</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-10 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+</div></div>
+  
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
