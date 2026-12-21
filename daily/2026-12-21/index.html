@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-21</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：0</span><span class="stat">推荐论文：0</span><span class="stat">新论文：0</span><span class="stat">仓库：3</span><span class="stat">新仓库：2</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li>采集窗口：2026-12-14 至 2026-12-21；<strong>新增论文 0 篇</strong>——采集器共取回 6 篇候选（<code>papers_fetched_total=6</code>、<code>papers_seen_filtered=6</code>、<code>papers_new=0</code>、<code>papers_total=0</code>），全部已在近期日报收录，按去重规则整批过滤；今日不复述任何旧论文。</li>
+<li>层级分布：<strong>S 0 / A 0 / A- 0 / B 0 / B- 0 / C 0</strong>（论文推荐数）；仓库侧采集 3 个、<strong>新增 2 个，均落在 C 级 GNSS</strong>。</li>
+<li>零新增的直接原因是采集降级：arXiv 4 条查询中 3 条失败（学习+几何优化 SLAM 组、4D/动态场景组均为 SSL 握手超时，具身导航/VLN/空间推理/机器人世界模型/GNSS 组合查询为 HTTP 429）；唯一成功的几何基础模型/前馈重建组返回 6 篇候选，全部为历史重复。GitHub 8 条查询中 7 条失败（SSL 握手超时或连接中断），仅 GNSS 查询成功。<strong>因此不能据此判断 S/A 方向停滞，只能判断本轮没有看到增量。</strong></li>
+<li>医疗/生物医学/临床方向筛查：本轮 <code>papers=[]</code>，没有任何论文候选进入，<strong>不存在被过滤的医疗领域论文（0 篇）</strong>。</li>
+<li>媒体：无新增 S/A 论文，未触发图表裁切，<code>media.json</code> 为空（<code>papers={}</code>）；网页论文区显示“今日无新增论文：6 篇候选均已在近期日报展示，按去重规则过滤”，重点转向仓库区与简报。</li>
+<li>一句话结论：今天没有可读的新论文，唯一有实际信息量的新增是 <code>axiomorph-research/gnss-est-1-feeds</code>（用 ADS-B 完整性统计 + 空间天气做区域 GNSS 干扰/欺骗监测的数据 feed）；它是观测可靠性门控的环境侧线索，不是估计器，也不是已验证的检测方法。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2></div>
+  <div class="grid"><p class="muted">今日无新增论文：6 篇候选均已在近期日报展示，按去重规则过滤；今日重点见下方仓库/项目与简报。</p></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/axiomorph-research/gnss-est-1-feeds">axiomorph-research/gnss-est-1-feeds</a></strong><div>GNSS-EST-1 space-weather-conditioned regional GNSS interference &amp; spoofing telemetry feeds (zero PII, CC0-1.0)</div></div>
+  <div><div class="meta">新项目 · ★ 0 · 更新 2026-12-21 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Evram3/OBC_Power_Communication_Power_GNSS_Project">Evram3/OBC_Power_Communication_Power_GNSS_Project</a></strong></div>
+  <div><div class="meta">新项目 · C · ★ 0 · 更新 2026-12-20 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/UCLA-Bruin-Supermileage/SMV_IGPSboard_2026-27">UCLA-Bruin-Supermileage/SMV_IGPSboard_2026-27</a></strong><div>GNSS and Accelerometer Sensor Board</div></div>
+  <div><div class="meta">★ 0 · 更新 2026-12-20 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div></div>
+  
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
