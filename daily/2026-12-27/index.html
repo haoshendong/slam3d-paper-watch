@@ -28,7 +28,7 @@
 <li>采集窗口：2026-12-20 至 2026-12-27。<strong>新增论文 18 篇（全部 <code>is_new=true</code>，<code>papers_seen_filtered=4</code>，已过滤 4 篇历史重复论文）</strong>；候选 18 篇中未出现医疗/生物医学/临床方向论文，<strong>医疗领域排除 0 篇</strong>。推荐 8 篇：<strong>S 4 / A 2 / A- 0 / B 0 / B- 1 / C 1</strong>；仓库侧 23 个候选中 4 个为新增（<code>repos_new=4</code>）。</li>
 <li><strong>采集降级说明</strong>：4 条 arXiv API 查询中 1 条失败（SLAM 组：<code>(all:SLAM) OR ... OR (all:uncertainty-aware SLAM)</code> 返回 <code>HTTP Error 429: Too Many Requests</code>），其余几何基础模型、4D 重建、具身/世界模型三组查询正常；因此<strong>今日“Learning + Geometric Optimization SLAM/VIO”这一 S 级子方向没有候选</strong>，S 级 4 篇全部来自几何基础模型与 3D/4D 感知。GitHub 8 条查询未报错。</li>
 <li><strong>今日主线</strong>：<strong>底层几何（DMap、GRACE）把前馈 3D 基础模型与显式优化/传感器几何重新接起来；3D/4D 表征（Inner PieceS、MoDo）直接把“动态时序一致性”和“运动可观测性”做成可量化的可靠性问题</strong>；A 级则落到空间推理的接口（Uspace：MLLM 自身出深度/位姿）与具身决策的几何关系瓶颈（GRAM）。一句话：今天最值得看的一条线是“<strong>不要只信外观/渲染，给几何与运动一个显式、可校准、可外推的检验</strong>”。</li>
-<li>媒体：按规则先生成网页前执行 <code>paper_media.py --date 2026-12-27 --limit 10 --extractor auto</code>，结果与失败原因见下方“媒体与发布”及最终回报。</li>
+<li>媒体：按规则先生成网页前执行 <code>paper_media.py --date 2026-12-27 --limit 10 --extractor auto</code>：6 篇 S/A 均从官方 HTML 抽到 4–6 张图（无表格抽取；torch/numpy/doclayout 不可用，走 arxiv_html 路径），全部 WebP 经灰度均值/方差检查非空白；B- 的 NeuROAM 与 C 的 PIPD 因 PyMuPDF 缺失未生成图（不影响文字版与详情页，且按规则不为其建详情页）。</li>
 </ul></section>
 <section class="section" id="papers">
   <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 18 篇候选中按 S/A 层级与评分推荐前 8 篇；靠后候选不在网页中展开。</p></div>
