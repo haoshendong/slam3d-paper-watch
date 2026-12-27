@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-27</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：18</span><span class="stat">推荐论文：8</span><span class="stat">新论文：18</span><span class="stat">仓库：23</span><span class="stat">新仓库：4</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li>采集窗口：2026-12-20 至 2026-12-27。<strong>新增论文 18 篇（全部 <code>is_new=true</code>，<code>papers_seen_filtered=4</code>，已过滤 4 篇历史重复论文）</strong>；候选 18 篇中未出现医疗/生物医学/临床方向论文，<strong>医疗领域排除 0 篇</strong>。推荐 8 篇：<strong>S 4 / A 2 / A- 0 / B 0 / B- 1 / C 1</strong>；仓库侧 23 个候选中 4 个为新增（<code>repos_new=4</code>）。</li>
+<li><strong>采集降级说明</strong>：4 条 arXiv API 查询中 1 条失败（SLAM 组：<code>(all:SLAM) OR ... OR (all:uncertainty-aware SLAM)</code> 返回 <code>HTTP Error 429: Too Many Requests</code>），其余几何基础模型、4D 重建、具身/世界模型三组查询正常；因此<strong>今日“Learning + Geometric Optimization SLAM/VIO”这一 S 级子方向没有候选</strong>，S 级 4 篇全部来自几何基础模型与 3D/4D 感知。GitHub 8 条查询未报错。</li>
+<li><strong>今日主线</strong>：<strong>底层几何（DMap、GRACE）把前馈 3D 基础模型与显式优化/传感器几何重新接起来；3D/4D 表征（Inner PieceS、MoDo）直接把“动态时序一致性”和“运动可观测性”做成可量化的可靠性问题</strong>；A 级则落到空间推理的接口（Uspace：MLLM 自身出深度/位姿）与具身决策的几何关系瓶颈（GRAM）。一句话：今天最值得看的一条线是“<strong>不要只信外观/渲染，给几何与运动一个显式、可校准、可外推的检验</strong>”。</li>
+<li>媒体：按规则先生成网页前执行 <code>paper_media.py --date 2026-12-27 --limit 10 --extractor auto</code>，结果与失败原因见下方“媒体与发布”及最终回报。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 18 篇候选中按 S/A 层级与评分推荐前 8 篇；靠后候选不在网页中展开。</p></div>
+  <div class="grid"><article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.35478/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.35478/fig-001.webp" alt="DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.35478/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">DMap：面向高精度三维重建的高效稠密匹配与稠密光束法平差</span><span class="lang lang-en lang-inline" data-lang="en">DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-22 · score 23 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Xudong Jiang, Philipp Lindenberger, Paul-Edouard Sarlin, Silvano Galliani</div>
+  <span class="score">评分 23/10</span>
+  <div class="tags"><span class="tag">稠密匹配</span><span class="tag">稠密光束法平差</span><span class="tag">3D 基础模型</span><span class="tag">VGGT-Ω</span><span class="tag">Schur 补</span><span class="tag">GPU 优化</span><span class="tag">自标定</span><span class="tag">卷帘快门</span><span class="tag">深度不确定性</span><span class="tag">ETH3D</span><span class="tag">TUM RGB-D</span><span class="tag">ScanNet++</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>在冻结的 VGGT-Ω 骨干之上，DMap 加入一个循环权重共享的多视图匹配适配器（每视图计算一次，所有图像对共享），逐对只需 64 维描述子最近邻 + 13×13 窗口 soft-argmax + RoMa v2 卷积精化；随后用规则像素网格与规则视图图做稠密 BA，深度块对角并由 Schur 补一次除法消元，相机系统每图仅约 7 个未知量，单次迭代在 RTX 5090 上…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">深度三维模型具有出色的全局鲁棒性，但直接回归会形成信息瓶颈，丢弃亚像素级几何约束；经典优化虽能达到亚像素精度，却难以扩展到稠密对应，并依赖启发式的离散轨迹构建。本文提出 DMap，把冻结的基础模型表征与高效稠密优化连接起来：先从冻结多视图骨干的潜特征中提取稠密多视图对应，按视图摊销表征计算，使逐对解码只剩轻量级粗特征匹配与局部卷积精化；再用规则视图图上的规则二维像素网格替代不规则点轨迹，解决稠密光束法平差的效率瓶颈…</p><p class="lang lang-en lang-block" data-lang="en">Deep 3D models provide remarkable global robustness, but direct regression acts as an information bottleneck that discards sub-pixel geometric constraints. Conversely, classical optimization achieves sub-pixel…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.35478">abs</a><a href="https://arxiv.org/pdf/2612.35478">PDF</a><a href="../../papers/arxiv-2612.35478/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.38240/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.38240/fig-001.webp" alt="GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.38240/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GRACE：可泛化的相机无关射线编码用于三维重建</span><span class="lang lang-en lang-inline" data-lang="en">GRACE: Generalizable Camera-Agnostic Ray Encoding for 3D Reconstruction</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-23 · score 18 · S层 · Geometry Foundation Models / 3D Foundation Models · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Jaehun Kim, Jungwoon Kang, Jongyoo Kim</div>
+  <span class="score">评分 18/10</span>
+  <div class="tags"><span class="tag">3D 基础模型</span><span class="tag">相机无关</span><span class="tag">宽视场</span><span class="tag">鱼眼</span><span class="tag">等距柱状投影</span><span class="tag">射线场</span><span class="tag">位置编码</span><span class="tag">球谐函数</span><span class="tag">π³</span><span class="tag">DINOv2</span><span class="tag">零初始化适配器</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>以冻结的 π³ 为骨干、DINOv2 为视觉编码器；RFE 从图像 patch 特征预测连续射线场（球面图层 + 1–3 阶球谐系数，15×3），在每两个全局块插入 9 个零初始化并行 RRGA 适配器；每个 64 维头中 28 通道按像素网格旋转、36 通道按预测方向余弦旋转，避免经纬角在极点/全景接缝处的奇点。训练 64k 步（1 张 RTX PRO 6000，5 天），…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">在透视图像上预训练的前馈三维基础模型依赖图像平面旋转位置编码，但在鱼眼与等距柱状投影下，相同的像素偏移对应不同的视线方向；实际中这些模型会在宽视场输入上撕裂场景、丢失一致的相机位姿，而宽视场输入往往缺乏用于纠正的相机元数据。本文提出仅使用 RGB 的 GRACE 框架，将预训练模型适配到多种相机投影：每幅图像预测相机局部射线场，并用并行适配器在跨视图注意力中把射线与像素位置一起编码，推理时不需要相机参数。在针孔、鱼…</p><p class="lang lang-en lang-block" data-lang="en">Feed-forward 3D foundation models pretrained on perspective images rely on image-plane rotary position encoding, yet under fisheye and equirectangular projections, equal pixel offsets map to different viewing…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.38240">abs</a><a href="https://arxiv.org/pdf/2612.38240">PDF</a><a href="../../papers/arxiv-2612.38240/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.40339/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.40339/fig-001.webp" alt="Motion from Doppler: Evaluating and Correcting Vehicle Motion in Dynamic Gaussian Splatting of Driving Scenes" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.40339/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Motion from Doppler：评测并校正驾驶场景动态高斯中的车辆运动</span><span class="lang lang-en lang-inline" data-lang="en">Motion from Doppler: Evaluating and Correcting Vehicle Motion in Dynamic Gaussian Splatting of Driving Scenes</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-24 · score 17 · S层 · 3D/4D Spatial Perception · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Jianyu Wang, Junchen Liu, Yinhe Li, Xuyuan Lin</div>
+  <span class="score">评分 17/10</span>
+  <div class="tags"><span class="tag">动态高斯</span><span class="tag">4D 雷达</span><span class="tag">多普勒</span><span class="tag">速度估计</span><span class="tag">因果预测</span><span class="tag">OmniHD-Scenes</span><span class="tag">AD-GS</span><span class="tag">LiDAR</span><span class="tag">实例门控</span><span class="tag">驾驶场景</span><span class="tag">CARLA</span><span class="tag">时间外推</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>基于 AD-GS 框架：把逐高斯形变改为每实例刚体运动（B 样条+傅里叶基，每轴 20 系数）；每辆车由 LiDAR 轨迹速度 v_L（带 σ_L）与雷达回波径向速度 s（沿均值视线 ū，带 σ_R）按 w=σ_L²/(σ_L²+σ_R²) 融合为初速度，LiDAR/雷达沿 ū 差超 3σ 时保留 LiDAR；训练时每步抽一帧雷达，对每个回波取 1 m 内最多 8 个高斯并加…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">动态高斯泼溅能重建重新渲染效果逼真的驾驶场景，但重建出的车辆并不一定运动正确。在 OmniHD-Scenes 上，三种近期自监督方法在留出帧上取得高达 29.9 dB 的 PSNR，却只以真值速度的 1–17% 移动车辆。该误差之所以隐蔽，是因为单目相机几乎观测不到沿视线方向的运动，且留出帧位于训练帧之间，位置误差被夹住。作者用因果方式评测：用 3 秒历史重建的模型必须外推接下来 1.9 秒，使速度误差变成图像无法…</p><p class="lang lang-en lang-block" data-lang="en">Dynamic Gaussian splatting reconstructs driving scenes that re-render convincingly, yet the reconstructed vehicles do not necessarily move correctly. On OmniHD-Scenes, three recent self-supervised methods achi…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.40339">abs</a><a href="https://arxiv.org/pdf/2612.40339">PDF</a><a href="../../papers/arxiv-2612.40339/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.40637/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.40637/fig-001.webp" alt="Inner PieceS: Temporally Consistent Depth for Dynamic Regions via Piecewise-Rigid Motion Averaging" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.40637/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Inner PieceS：用分片刚体运动平均恢复动态区域的时间一致深度</span><span class="lang lang-en lang-inline" data-lang="en">Inner PieceS: Temporally Consistent Depth for Dynamic Regions via Piecewise-Rigid Motion Averaging</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-24 · score 10 · S层 · 3D/4D Spatial Perception · cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Adam Betis, Yoni Kasten</div>
+  <span class="score">评分 10/10</span>
+  <div class="tags"><span class="tag">动态深度</span><span class="tag">时间一致性</span><span class="tag">分片刚体</span><span class="tag">运动平均</span><span class="tag">旋转平均</span><span class="tag">免训练</span><span class="tag">VGGT-Ω</span><span class="tag">MegaSaM</span><span class="tag">Depth Anything 3</span><span class="tag">MPI Sintel</span><span class="tag">Dynamic Replica</span><span class="tag">mACE</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>免训练后处理：开词检测 + SAM2/CLIP + VGGT-Ω 运动筛出动态 mask，AllTracker 稠密跟踪；按图像位置/颜色/深度 k-means 聚成持续身份的小片；对每片用多帧对相对旋转（RANSAC SQPnP + 深度提升）做 SO(3) 旋转平均，再以“射线残差 + 深度锚定”联合求平移与规范 3D 点；相邻兼容片合并为运动组并共享运动，不同组之间只固…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">4D 重建与机器人等应用需要时间一致的深度，尤其是运动物体；但学习这种深度需要真实世界的 4D 真值，难以采集。现有方法在运动内容上仍不一致：前馈模型深度逐帧抖动，而优化式方法主要稳定静态背景，动态区域的深度几乎不受约束。本文提出 Inner PieceS（IPS），一种免训练、模型无关的方法：把运动内容分解为近似刚性的小块；每块结合预测深度与 2D 轨迹估计多帧对的刚体运动，通过运动平均使这些运动一致，并据此鲁棒…</p><p class="lang lang-en lang-block" data-lang="en">Applications such as 4D reconstruction and robotics require temporally consistent depth, especially on moving objects. Learning such depth, however, demands real-world 4D ground truth, which is hard to collect…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.40637">abs</a><a href="https://arxiv.org/pdf/2612.40637">PDF</a><a href="../../papers/arxiv-2612.40637/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.41456/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.41456/fig-001.webp" alt="One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.41456/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Uspace：用一个原生多模态大模型统一流式空间推理与三维重建</span><span class="lang lang-en lang-inline" data-lang="en">One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-25 · score 12 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.CV</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu</div>
+  <span class="score">评分 12/10</span>
+  <div class="tags"><span class="tag">多模态大模型</span><span class="tag">流式三维重建</span><span class="tag">空间推理</span><span class="tag">StreamLink</span><span class="tag">因果注意力</span><span class="tag">KV 缓存</span><span class="tag">Qwen3.5</span><span class="tag">Co3Dv2</span><span class="tag">VSI-Bench</span><span class="tag">Stream3D-Bench</span><span class="tag">ATA</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>基于 Qwen3.5-4B/9B，视觉编码器后、merger 前插入 4 个 StreamLink 块（复制 ViT 最后 4 块），以锚定帧 + 最近 W=8 帧 + 历史 camera token 组成流式 KV 缓存，零初始化投影回注；每帧视觉 token 后加可学习 &lt;camera&gt; token，DPT 头解深度、VGGT 式因果相机头解位姿/视场，尺度以首帧有效深度…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">对视频流回答空间问题需要理解其几何，而恢复深度与相机位姿使这种理解显式化。现有 3D 重建模型只恢复几何不能推理，多模态大模型要么不输出/只部分输出几何，要么依赖独立 3D 模块。本文提出 Uspace：一个原生 MLLM，在单次因果前向中，由预测头直接从模型隐藏状态解码逐帧稠密深度与相机位姿，同时用同一组隐藏状态回答随时到达的问题并决定何时回答，因而无需外部几何模块，MLLM 本身就是在线 3D 重建器。由于在线…</p><p class="lang lang-en lang-block" data-lang="en">Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41456">abs</a><a href="https://arxiv.org/pdf/2612.41456">PDF</a><a href="../../papers/arxiv-2612.41456/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.40603/index.html"><img src="../../assets/media/2026-12-27/arxiv-2612.40603/fig-001.webp" alt="GRAM: Geometric Relational Action Model for Robotic Manipulation" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.40603/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GRAM：面向机器人操作任务的几何关系动作模型</span><span class="lang lang-en lang-inline" data-lang="en">GRAM: Geometric Relational Action Model for Robotic Manipulation</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-24 · score 9 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.RO, cs.CV</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Yingji Zhong, Xiaoji Zheng, Xiaoyang Guo, Xiaoyu Yue</div>
+  <span class="score">评分 9/10</span>
+  <div class="tags"><span class="tag">几何关系</span><span class="tag">VLA</span><span class="tag">捷径学习</span><span class="tag">空间泛化</span><span class="tag">RoboCasa-Geom</span><span class="tag">FoundationStereo</span><span class="tag">动作提案</span><span class="tag">流匹配</span><span class="tag">人形机器人</span><span class="tag">IRON</span><span class="tag">DIAL</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>建在 DIAL（Qwen2.5-VL-3B + 视觉目标 + 流匹配动作专家）上：用 FoundationStereo 从立体图估深度并反投影为相机系点图，经自注意力得到几何潜空间；actor token 由本体状态（关节/末端位姿）经 MLP 作 query 交叉注意检索手部几何；target token 是 8 个可学习 token，随语言指令/观测一起过 LLM 做语义…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">近期视觉-语言-动作（VLA）模型通过预测未来视觉目标并借逆动力学生成动作，在机器人操作上表现强劲。但作者发现策略会从视觉目标条件中学到捷径，限制空间泛化；即便提供额外几何信息，捷径仍占主导。为此提出几何关系动作模型 GRAM，统一几何感知、关系建模与动作提案生成：在几何特征基础上显式解耦地建模交互实体中与任务相关的几何，并构造它们之间的关系；关系表征随后被解码为动作提案以引导动作生成。该设计缓解捷径学习，使策略能…</p><p class="lang lang-en lang-block" data-lang="en">Recent Vision-Language-Action models have achieved strong robotic manipulation performance by predicting future visual goals to guide action generation through inverse dynamics. However, we find that policies…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.40603">abs</a><a href="https://arxiv.org/pdf/2612.40603">PDF</a><a href="../../papers/arxiv-2612.40603/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.40204">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.40204"><span class="lang lang-zh lang-inline" data-lang="zh">NeuROAM：面向大规模异构多机器人 SLAM 与真实通信测量的数据集</span><span class="lang lang-en lang-inline" data-lang="en">NeuROAM: A Dataset for Large-Scale, Heterogeneous, Multi-Robot SLAM with Real Communication Measurements</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-24 · score 15 · B-层 · Traditional LiDAR/Visual SLAM · cs.RO</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Aniket Gupta, Zihao Dong, Ajinkya Bhandare, Andrew Snowdy</div>
+  <span class="score">评分 15/10</span>
+  <div class="tags"><span class="tag">多机器人 SLAM</span><span class="tag">协作 SLAM</span><span class="tag">数据集</span><span class="tag">异构机器人</span><span class="tag">电梯场景</span><span class="tag">感知混叠</span><span class="tag">错误回环</span><span class="tag">通信链路</span><span class="tag">GNSS 驯服时钟</span><span class="tag">NeuROAM</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>五台异构机器人（立体相机、LiDAR、IMU）在东北大学波士顿校区同步采集 67 段序列（3.95 h、12.7 km、两栋楼 14 层、室外路线、28 次电梯），所有传感器与机间链路统计以共享 GNSS 驯服时钟打时间戳；提供公共坐标系轨迹真值与 246 个手工核验的机内/机间重访。评测八种单机器人 SLAM（相机法在低光/无纹理/快动时丢失，LiDAR 法在几何退化处困难…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">可靠的协作 SLAM（C-SLAM）要求机器人有足够鲁棒感知以独立保持定位、跨视角与跨平台关联观测并拒绝感知混叠导致的错误匹配，以及在间歇、带宽受限链路上通信。现有多机器人数据集只覆盖部分挑战。作者提出 NeuROAM：由五台异构机器人在美国东北大学波士顿校区同时采集，含 67 段序列、3.95 小时、12.7 km、两栋建筑 14 层楼与室外路线、28 次电梯；记录立体图像、LiDAR、惯性与机器人间链路统计，共…</p><p class="lang lang-en lang-block" data-lang="en">Reliable collaborative SLAM (C-SLAM) requires robots to perceive robustly enough to remain localized independently, associate observations across viewpoints and platforms while rejecting false matches from per…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.40204">abs</a><a href="https://arxiv.org/pdf/2612.40204">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.40285">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.40285"><span class="lang lang-zh lang-inline" data-lang="zh">PIPD：面向无人机异常检测的物理信息预测框架</span><span class="lang lang-en lang-inline" data-lang="en">Physics-informed Anomaly Detection for Unmanned Aerial Vehicles</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-24 · score 3 · C层 · 纯 GNSS/INS / PPP-AR · cs.RO</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Yifan Guo, Kartik A. Pant, Inseok Hwang</div>
+  <span class="score">评分 3/10</span>
+  <div class="tags"><span class="tag">UAV</span><span class="tag">GNSS 欺骗</span><span class="tag">异常检测</span><span class="tag">物理信息神经网络</span><span class="tag">故障容错</span><span class="tag">风扰动</span><span class="tag">ROC-AUC</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>PIPD 有两个实例：PIPD_all 将物理模型嵌入预测网络的全路径，PIPD_res 以残差方式学习物理动力学与数据驱动修正；把 UAV 动力学先验加入深度异常检测，改善 ROC-AUC 与未见异常泛化，并平滑损失地形。仿真用线性/正弦 GNSS 欺骗 + 不同噪声，ROC-AUC 相对基线最高 +17.77%；真实实验覆盖多噪声欺骗、非周期攻击与风扰动。与我们的关联在于…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">无人机（UAV）的安全运行需要保证安全性与可靠性，但各类意外异常会削弱性能甚至导致灾难性失败，动态环境下的运行时安全保障仍是开放问题。作者提出物理信息异常检测框架 PIPD（Physics-informed Prediction for Detection），并实例化为 PIPD_all 与 PIPD_res 两个模型。该框架把物理动力学知识高效融入深度异常检测模型，显著提升检测精度与对未见异常的泛化；与常见的物理…</p><p class="lang lang-en lang-block" data-lang="en">The secure operation of Unmanned Aerial Vehicle (UAV) systems requires assurance of safety and reliability. However, their security aspect can be challenged by various unexpected anomalies, which can significa…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.40285">abs</a><a href="https://arxiv.org/pdf/2612.40285">PDF</a></div>
+</article></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/Wildman-Inc/SceneHarbour-Flash4DGS-StrixHalo">Wildman-Inc/SceneHarbour-Flash4DGS-StrixHalo</a></strong><div>SceneHarbour research: independent Flash4DGS-inspired 4D Gaussian reconstruction and RDNA 3.5 HIP optimizations on AMD Strix Halo; noncommercial dataset evaluation.</div></div>
+  <div><div class="meta">新项目 · HIP · ★ 0 · 更新 2026-12-26 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/ZhengXunzhi/SIFT-4D">ZhengXunzhi/SIFT-4D</a></strong><div>Official implementation of SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 2 · 更新 2026-12-25 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/TTAWDTT/Feedforward-Reconstruction">TTAWDTT/Feedforward-Reconstruction</a></strong><div>Feed-forward indoor 3D reconstruction with MapAnything, LiDAR-assisted geometry and 3D Gaussian Splatting</div></div>
+  <div><div class="meta">新项目 · Python · ★ 0 · 更新 2026-12-23 · score 7 · B层 · Neural Rendering / 3DGS / NeRF</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/PyGnssLab/pygnsslab">PyGnssLab/pygnsslab</a></strong><div>Open-source Python-based GNSS software.</div></div>
+  <div><div class="meta">新项目 · Python · ★ 35 · 更新 2026-12-26 · score 5 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-25 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/varunvarmaakhil-lgtm/ORION">varunvarmaakhil-lgtm/ORION</a></strong><div>Success-aware PPO for embodied navigation in Habitat-Lab: an auxiliary TD(λ) episode-success head cut final distance to goal by 39% across a 10-seed study.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-26 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/galagain/YouSSLAM">galagain/YouSSLAM</a></strong><div>Real-time neural RGB-D SLAM for Jetson Orin: FastTrack odometry + Co-SLAM style neural tracking and mapping</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-22 · score 13 · A-层 · Real-time / GPU Robotics Systems</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/niyostar/NPMV-SLAM">niyostar/NPMV-SLAM</a></strong><div>Dense RGB-D SLAM with neural point clouds and multi-resolution voxel encoding.</div></div>
+  <div><div class="meta">Python · ★ 1 · 更新 2026-12-23 · score 11 · B层 · Neural Rendering / 3DGS / NeRF</div><div class="meta">Topics：3d-reconstruction, cuda, hash-encoding, nerf, neural-point-cloud</div></div>
+</div></div>
+  <details class="repo-more"><summary>还有 15 个候选仓库</summary><div class="repo-list repo-list-muted"><div class="repo">
+  <div><strong><a href="https://github.com/yihangtao/Awesome-Spatial-Video-Generation">yihangtao/Awesome-Spatial-Video-Generation</a></strong><div>A curated list of Spatial Video Generation, Generative 3D/4D Reconstruction, and Agentic World Generation.</div></div>
+  <div><div class="meta">★ 4 · 更新 2026-12-26 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/youcef-ach/fwl-metrology-risk">youcef-ach/fwl-metrology-risk</a></strong><div>FWL depth-absorption diagnostics, tolerance sign-reversal audit, scene-clustered Mondrian CRC, and sm_75 SDPA patch for feed-forward 3D foundation models (13 models / 9 labs).</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-26 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/CSI-PHY/csi-4d2.github.io">CSI-PHY/csi-4d2.github.io</a></strong><div>CSI-4D2 Project Page — Observation-Bound 4D-ACI + physloop Infra for Programmatic 4D Reconstruction</div></div>
+  <div><div class="meta">JavaScript · ★ 0 · 更新 2026-12-26 · score 8 · S层 · 3D/4D Spatial Perception</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/TingdeLiu/tingdeliu.github.io">TingdeLiu/tingdeliu.github.io</a></strong><div>Research notes on embodied AI, vision-language navigation, and robot learning — paper surveys, in-depth readings, and engineering practice.</div></div>
+  <div><div class="meta">JavaScript · ★ 183 · 更新 2026-12-26 · score 8 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div><div class="meta">Topics：ai-agent, chinese, embodied-ai, english, multimodal-learning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/chang-xinhai/Awesome-Embodied-3DV">chang-xinhai/Awesome-Embodied-3DV</a></strong><div>A curated map of 3D/4D perception, reconstruction, generation, simulation-ready assets, and world models for embodied AI.</div></div>
+  <div><div class="meta">Python · ★ 17 · 更新 2026-12-26 · score 6 · A层 · Robotic Foundation Models / VLA</div><div class="meta">Topics：3d-generation, 3d-reconstruction, 3d-vision, awesome-list, computer-vision</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/MAK030504/loopverify">MAK030504/loopverify</a></strong><div>Uncertainty-aware loop-closure verification for visual graph SLAM (research project)</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-21 · score 6 · A层 · Robust State Estimation / Uncertainty</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/guozhihuan01-hash/embodied-nav-papers">guozhihuan01-hash/embodied-nav-papers</a></strong><div>Auto-updated list of embodied navigation papers from arXiv (2024–Now)</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-26 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/zhuzhichao03-ops/Robotics-Navigation-Wiki">zhuzhichao03-ops/Robotics-Navigation-Wiki</a></strong><div>Interactive research wiki for autonomous navigation, VLN and embodied AI</div></div>
+  <div><div class="meta">JavaScript · ★ 1 · 更新 2026-12-26 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/wikieden/embodied-navigation-vln">wikieden/embodied-navigation-vln</a></strong><div>具身导航 · VLN：从任务定义到长期空间记忆的图解讲义 + 可交互动画 + 代码 notebook</div></div>
+  <div><div class="meta">HTML · ★ 0 · 更新 2026-12-26 · score 5 · A层 · Embodied Navigation / VLN / Spatial Reasoning</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/rsasaki0109/Calibrex">rsasaki0109/Calibrex</a></strong><div>Check whether the sensor calibration on your robot is still right: one command, honest per-axis verdicts for LiDAR, IMU, camera, GNSS, and vehicle.</div></div>
+  <div><div class="meta">Python · ★ 71 · 更新 2026-12-26 · score 2 · C层 · 纯 GNSS/INS / PPP-AR</div><div class="meta">Topics：camera-imu-calibration, camera-lidar, extrinsic-calibration, gnss, imu</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/axiomorph-research/gnss-est-1-feeds">axiomorph-research/gnss-est-1-feeds</a></strong><div>GNSS-EST-1 space-weather-conditioned regional GNSS interference &amp; spoofing telemetry feeds (zero PII, CC0-1.0)</div></div>
+  <div><div class="meta">★ 0 · 更新 2026-12-26 · score 4 · C层 · 纯 GNSS/INS / PPP-AR</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/3D-FM-Reshape-SLAM">3D-Vision-World/3D-FM-Reshape-SLAM</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 305 · 更新 2026-12-25 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Ann327-122/Slammo">Ann327-122/Slammo</a></strong><div>Slammo is an SLM implemented using a custom algorithm (still in development) built for text generation and runs cheaply without a Neural Network, and without any typical pre-built architectures.</div></div>
+  <div><div class="meta">Python · ★ 1 · 更新 2026-12-24 · score 7</div><div class="meta">Topics：bespoke, language-mode, lm, machine-learnin, ml</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/zchoi/Awesome-Embodied-Robotics-and-Agent">zchoi/Awesome-Embodied-Robotics-and-Agent</a></strong><div>This is a curated list of &quot;Embodied AI or robot with Large Language Models&quot; research. Watch this repository for the latest updates!</div></div>
+  <div><div class="meta">★ 1938 · 更新 2026-12-26 · score 4</div><div class="meta">Topics：agent, awesome, embodied-agent, embodied-ai, large-language-model</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/yyfz/Pi4">yyfz/Pi4</a></strong><div>π^4: A Foundation Model for 4D Scene Geometry and Motion</div></div>
+  <div><div class="meta">Python · ★ 643 · 更新 2026-12-23 · score 4</div></div>
+</div></div></details>
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
