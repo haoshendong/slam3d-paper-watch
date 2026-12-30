@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="可靠状态估计、几何基础模型和具身空间智能方向的每日论文阅读器。">
+  <title>Daily Paper Reader 2026-12-30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到内容</a>
+<header class="top"><div class="wrap nav"><strong><a href="../../index.html">Daily Paper Reader</a></strong><nav class="nav-links"><a href="index.html">今日</a><a href="../../archive/index.html">归档</a><a href="#papers">论文</a><a href="#repos">仓库</a><span class="lang-toggle" role="group" aria-label="语言切换"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">English</button></span></nav></div></header>
+<main class="wrap" id="content">
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="meta">静态网页 · 2026-12-30</div>
+    <h1>可靠状态估计与空间智能每日论文阅读</h1>
+    <p class="muted">沿“底层几何 → 3D/4D 表征 → 空间推理 → 具身决策”查看当天候选；按层级、评分、截图和中文摘要筛选，需要原文时可切换 English。</p>
+    <div class="links"><a class="btn" href="index.html">当日固定页</a><a class="btn" href="../../archive/index.html">查看归档</a></div>
+  </div>
+  <div class="stats"><span class="stat">候选论文：25</span><span class="stat">推荐论文：7</span><span class="stat">新论文：25</span><span class="stat">仓库：7</span><span class="stat">新仓库：0</span></div>
+</section>
+<section class="section brief"><h2>今日概览</h2><ul>
+<li>采集窗口：2026-12-23 至 2026-12-30。<strong>新增论文 25 篇（全部 <code>is_new=true</code>，<code>papers_seen_filtered=0</code>，无历史重复被过滤）</strong>；医疗/生物医学/临床方向筛查移除 0 篇；<strong>推荐 7 篇：S 2 / A 2 / A- 1 / B 2 / B- 0 / C 0</strong>。仓库侧 7 个候选均为历史已见（<code>repos_new=0</code>）。</li>
+<li><strong>采集降级说明</strong>：4 条 arXiv API 查询全部 <code>HTTP Error 429</code>，arXiv API 无可用结果，<code>collect_sources.py</code> 按内部兜底从 cs.RO / cs.CV / cs.GR / eess.IV / eess.SP 的 RSS 恢复 25 篇候选；GitHub 8 条查询中 3 条（4D reconstruction、embodied navigation、GNSS）<code>HTTP 403</code> 限流。今日 S 级 2 篇来自 RSS 兜底，不能据此判断主查询方向的完整活跃度。</li>
+<li>医疗/生物医学/临床筛查：逐条检查标题、摘要、comment 与类别，未出现 medical / biomedical / clinical / MRI / CT / ultrasound / pathology / lesion / patient / disease / cell-organ segmentation 等医疗场景；<strong>排除 0 篇</strong>，推荐与 translations 中无医疗论文。</li>
+<li>媒体：<code>scripts/paper_media.py --date 2026-12-30 --limit 10 --extractor auto</code> 对 4 篇 S/A <strong>全部成功</strong>（<code>source=arxiv_html</code>，共 22 张 WebP：GaussTrace 4、Khronos-2 6、HippoMapping 6、3DProgramWorld 6）；逐张用 PIL 统计像素分布，RGB 标准差最小 24.1、最大 84.2，无全黑/全白/空白掩码。3 篇 A-/B 为 <code>missing_dependency</code>（环境无 PyMuPDF：<code>No module named &#x27;fitz&#x27;</code>），按规则它们不生成海报、不需要精读配图；环境同时无 <code>torch</code>/<code>numpy</code>/<code>doclayout_yolo</code>，表抽取为 0 并写入 media warnings。</li>
+<li>一句话结论：S 级回到“<strong>可验证的几何系统 + 动态场景表征</strong>”——Khronos-2 用闭式位姿边缘化把终身时空 SLAM 的地图从“随时长增长”变为“受场景范围约束”，GaussTrace 用冻结前馈 4D 先验加分组轨迹校正把动态高斯重建压到 2–4 分钟级优化；A 级是 3DProgramWorld（LLM 写程序 + 程序自学习，少量数据在 CPU 上超过神经世界模型）与 HippoMapping（海马体启发、无训练的单目拓扑建图，定位可靠性信号可借，但不能当度量 SLAM 结果）。<strong>主要风险</strong>：Khronos-2 代码仅承诺接收后开源；GaussTrace 无公开可运行代码且耗时口径正文/表格不一致；HippoMapping 仅拓扑评测、KITTI 精确率 0.50；3DProgramWorld 主结果置信区间含 0 且 RoboTwin 协议有偏离；A-/B 仅据摘要，未做全文核验。</li>
+</ul></section>
+<section class="section" id="papers">
+  <div class="section-head"><h2>分层重点论文</h2><p class="muted paper-note">从 25 篇候选中按 S/A 层级与评分推荐前 7 篇；靠后候选不在网页中展开。</p></div>
+  <div class="grid"><article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.41651/index.html"><img src="../../assets/media/2026-12-30/arxiv-2612.41651/fig-001.webp" alt="GaussTrace: Persistent 3D Trajectories for Dynamic Gaussian Reconstruction from Monocular Video" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.41651/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">GaussTrace：用持久 3D 轨迹从单目视频重建动态高斯</span><span class="lang lang-en lang-inline" data-lang="en">GaussTrace: Persistent 3D Trajectories for Dynamic Gaussian Reconstruction from Monocular Video</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 16 · S层 · 3D/4D Spatial Perception · cs.CV, cs.GR</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Guangli Hu, Yayun Xiao, Youcheng Cai</div>
+  <span class="score">评分 16/10</span>
+  <div class="tags"><span class="tag">4D 高斯泼溅</span><span class="tag">单目动态重建</span><span class="tag">持久 3D 轨迹</span><span class="tag">OmniX 先验</span><span class="tag">轨迹基分组</span><span class="tag">三态运动路由</span><span class="tag">时间 coreset</span><span class="tag">渐进高斯优化</span><span class="tag">NVIDIA Dynamic Scenes</span><span class="tag">iPhone DyCheck</span><span class="tag">DAVIS</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>冻结 OmniX 前馈 4D 模型一次前向给出相机、几何、持久点轨迹、动态分数与 516 个轨迹基；Stage A（4,000 updates）只优化高斯属性/形状/不透明度/相机与拓扑；冻结拓扑后，TBG 把 516 个基按全序列运动描述子加 token 语义权重聚成 32 组，TBC 学 T×32×3 的组共享平移校正（共享解码分支比 T×516×3 窄 16.1 倍）并…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">从随手拍摄的单目视频重建动态 3D 场景，需要在稀疏且带歧义的观测下保持时间一致的运动；现有 4D 高斯泼溅（4DGS）流程要么依赖割裂的预处理，要么需要昂贵的逐场景优化。本文提出 GaussTrace：以持久 3D 轨迹为核心，把一次前馈 4D 预测转成动态高斯重建的统一先验。轨迹基运动建模（TBMM）把相似轨迹基分组，学习共享平移校正并保留逐点残差；运动感知路由与时间 coreset（MRTC）结合三态运动路由…</p><p class="lang lang-en lang-block" data-lang="en">Reconstructing dynamic 3D scenes from casually captured monocular video requires temporally coherent motion under sparse, ambiguous observations, yet existing 4D Gaussian Splatting (4DGS) pipelines rely on fra…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41651">abs</a><a href="https://arxiv.org/pdf/2612.41651">PDF</a><a href="../../papers/arxiv-2612.41651/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.41628/index.html"><img src="../../assets/media/2026-12-30/arxiv-2612.41628/fig-001.webp" alt="Khronos-2: Lifelong Spatio-Temporal Metric-Semantic SLAM with Bounded Memory" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.41628/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">Khronos-2：内存受场景范围约束的终身时空度量—语义 SLAM</span><span class="lang lang-en lang-inline" data-lang="en">Khronos-2: Lifelong Spatio-Temporal Metric-Semantic SLAM with Bounded Memory</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 14 · S层 · 3D/4D Spatial Perception · cs.RO, cs.CV</div>
+  <div class="meta">内容级别：完整单篇海报</div>
+  <div class="meta">作者：Marcus Abate, Nathan Hughes, Yun Chang, Lukas Rosenberger Schmid, Luca Carlone</div>
+  <span class="score">评分 14/10</span>
+  <div class="tags"><span class="tag">时空度量语义 SLAM</span><span class="tag">终身建图</span><span class="tag">有界内存</span><span class="tag">位姿边缘化</span><span class="tag">形变图</span><span class="tag">Schur 补</span><span class="tag">指数衰减</span><span class="tag">时空局部一致性</span><span class="tag">变化检测</span><span class="tag">动态 SLAM</span><span class="tag">RGB-D</span><span class="tag">360° LiDAR</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>保留 Khronos 的 SMS 问题与片段因子分解，新增两块：一是位姿链边缘化理论——把机器人位姿链视为三对角信息矩阵，对控制点对做 Schur 补得到标量 fill-in Γ_ij，平移各向同性模型下用连续子式递推 O(1) 求每对、证明 Γ_ij ≤ B·exp(−Δt/τ)，给出阈值 Δt* 之外的边可删；虚控制点处理多次访问。二是终身建图五步：时间岛检测（空间网格内…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">动态环境中的机器人需要维护场景及其随时间演化的最新信念；移动实体（如人）和两次访问之间的场景变化都会破坏一致性。作者此前提出时空度量—语义 SLAM（SMS）问题与 Khronos 系统，把短期动态与长期变化统一在线优化，但其密集场景历史与优化规模会随运行时长无限增长。本文提出 Khronos-2：地图规模由场景空间范围而非运行时长决定。为此作者提出从形变图中近似边缘化机器人位姿链，并在平移模型下证明该边缘化精确且…</p><p class="lang lang-en lang-block" data-lang="en">Robots in dynamic environments must maintain an up-to-date belief about the scene and its evolution over time. Keeping such a belief consistent is difficult due to moving entities, such as people, and to chang…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41628">abs</a><a href="https://arxiv.org/pdf/2612.41628">PDF</a><a href="../../papers/arxiv-2612.41628/index.html">完整单篇海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.41645/index.html"><img src="../../assets/media/2026-12-30/arxiv-2612.41645/fig-001.webp" alt="HippoMapping: A Hippocampal-Inspired Cognitive Mapping" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.41645/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">HippoMapping：受海马体启发的单目认知建图</span><span class="lang lang-en lang-inline" data-lang="en">HippoMapping: A Hippocampal-Inspired Cognitive Mapping</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 11 · A层 · Embodied Navigation / VLN / Spatial Reasoning · cs.RO</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Duc Pham, Anh Nguyen, Tuan Dang</div>
+  <span class="score">评分 11/10</span>
+  <div class="tags"><span class="tag">认知建图</span><span class="tag">拓扑 SLAM</span><span class="tag">网格细胞</span><span class="tag">头方向细胞</span><span class="tag">边界细胞</span><span class="tag">视觉位置细胞</span><span class="tag">回环检测</span><span class="tag">朝向置信度</span><span class="tag">质心保持</span><span class="tag">RatSLAM</span><span class="tag">AI2-THOR</span><span class="tag">KITTI</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>五个模块全为手工/生物启发参数、无离线训练：① profile-shift 视觉里程计（地平线带顶部 40% 估旋转、地面带底部 40% 估平移，1D 圆形 profile 最小 L1 位移，s_max=140、αθ=100°、λv=0.1）；② 视觉位置细胞（64×48 灰度图取列和 64 + 行和 48 + 16-bin Sobel 梯度直方图 = 128 维描述子，余弦…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">在陌生环境中自主导航对传统 SLAM 仍然困难，尤其是视觉观测部分缺失、外观随时间变化时。受海马体导航系统启发，本文提出 HippoMapping：一种无需训练、仅用单目 RGB 图像构建拓扑认知地图的架构。系统组合用于路径积分的网格细胞、用于全中心朝向的头方向细胞、用于场景几何的边界细胞，以及把观测关联到位置的视觉位置细胞；这些组件支持定位与回环，不需要 IMU、GPS 或离线训练。HippoMapping 在每…</p><p class="lang lang-en lang-block" data-lang="en">Autonomous navigation in novel environments remains challenging for conventional SLAM systems, especially when vision is partially observed and appearance changes over time. Motivated by the hippocampal naviga…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41645">abs</a><a href="https://arxiv.org/pdf/2612.41645">PDF</a><a href="../../papers/arxiv-2612.41645/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb" href="../../papers/arxiv-2612.41623/index.html"><img src="../../assets/media/2026-12-30/arxiv-2612.41623/fig-001.webp" alt="3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics" loading="lazy"></a>
+  <h3><a href="../../papers/arxiv-2612.41623/index.html"><span class="lang lang-zh lang-inline" data-lang="zh">3DProgramWorld：学习面向稠密 3D 动力学的程序化世界模型</span><span class="lang lang-en lang-inline" data-lang="en">3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 10 · A层 · Robotic Foundation Models / VLA · cs.RO, cs.CV</div>
+  <div class="meta">内容级别：半海报</div>
+  <div class="meta">作者：Ali Bahri, Hongliang Li, Mehrdad Noori, Mahdi Beitollahi, Sobhan Hemati, Mehdi Setayesh, Jie Chuai, Zhitang Chen</div>
+  <span class="score">评分 10/10</span>
+  <div class="tags"><span class="tag">程序化世界模型</span><span class="tag">代码世界模型</span><span class="tag">LLM 生成程序</span><span class="tag">稠密 3D 点流</span><span class="tag">机器人操作</span><span class="tag">BEHAVIOR-1K</span><span class="tag">OmniGibson</span><span class="tag">PointWorld</span><span class="tag">RoboTwin</span><span class="tag">UNITAS</span><span class="tag">CPU 推理</span><span class="tag">物理干预</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>方法把“设计”与“学习”分开：LLM 生成一个 Python 程序 π，定义 learn(data)→θ 与 predict(θ,x)→P̂；程序只用 NumPy/SciPy，不含神经网络，学到的状态 θ 是决策森林、部件模板、案例记忆与常数。程序在隔离沙盒中按 episode 级 5 折交叉验证运行，评分 S=τ̄_moving+5τ̄_all（惩罚把静止点预测为移动），每…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">在机器人动作下预测 3D 点运动，是预判与规划物理交互的基础。神经世界模型从大规模交互数据中隐式学习这些动力学，包括本来已经知道的物理与几何关系；本文转而研究程序化世界模型：把 3D 观测与机器人动作映射到未来点位置的可执行程序。作者提出 3DProgramWorld，据其所知是首个面向稠密、动作条件 3D 动力学的此类框架。大语言模型（LLM）利用物理知识编写程序，程序自带学习算法，可在 LLM 上下文之外拟合数…</p><p class="lang lang-en lang-block" data-lang="en">Predicting 3D point motion under robot actions is essential for anticipating and planning physical interactions. Neural world models learn these dynamics implicitly from large-scale interaction data, including…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41623">abs</a><a href="https://arxiv.org/pdf/2612.41623">PDF</a><a href="../../papers/arxiv-2612.41623/index.html">半海报</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.41626">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.41626"><span class="lang lang-zh lang-inline" data-lang="zh">SHARC-Drive：面向实时自动驾驶的硬件感知仿真</span><span class="lang lang-en lang-inline" data-lang="en">SHARC-Drive: Hardware-Aware Simulation for Real-Time Autonomous Driving</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 4 · A-层 · Real-time / GPU Robotics Systems · cs.RO, cs.AR, cs.SY, eess.SY</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Yasin Sonmez, Shengmin Liu, Tyler Brady, Yash Mathur, Malavikha Sudarshan, Murat Arcak</div>
+  <span class="score">评分 4/10</span>
+  <div class="tags"><span class="tag">实时系统</span><span class="tag">硬件感知仿真</span><span class="tag">周期精确处理器模型</span><span class="tag">CARLA</span><span class="tag">SHARC</span><span class="tag">截止期错过</span><span class="tag">闭环安全</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>联合仿真把 CARLA 的车辆/场景闭环与 SHARC 的周期精确处理器模型接起来：控制器在 SHARC 上按周期执行，计算时延反馈给 CARLA 的车辆动力学与控制采样，从而暴露“算法假设瞬时计算、硬件实际超时”的闭环失效。摘要只报告定性结论：deadline miss 强烈依赖硬件参数，高 miss rate 在安全关键场景造成碰撞；未给具体碰撞率、时延或硬件配置数字（待…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">自动驾驶控制算法通常假设计算瞬时完成，而处理器架构又常在通用负载上评估。当控制器运行在受限嵌入式硬件上时，计算时间可能超过采样周期，造成截止期错过（deadline miss），降低性能甚至危及安全。本文提出一个联合仿真框架，把 SHARC（硬件架构与实时控制仿真器）与 CARLA 驾驶仿真器耦合，评估硬件与控制器设计如何共同影响闭环安全。框架在参数化、周期精确的处理器模型上仿真控制器，产生贴近真实的计算时延并反馈…</p><p class="lang lang-en lang-block" data-lang="en">Control algorithms for autonomous vehicles are often designed assuming instantaneous computation, while processor architectures are typically evaluated on generic workloads. When a controller runs on constrain…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.41626">abs</a><a href="https://arxiv.org/pdf/2612.41626">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.42563">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.42563"><span class="lang lang-zh lang-inline" data-lang="zh">MERIT-GS：面向训练后 3D 高斯泼溅压缩的按重要性分层实测率分配</span><span class="lang lang-en lang-inline" data-lang="en">MERIT-GS: Measured Rate Allocation over Importance Tiers for Post-Training 3D Gaussian Splatting Compression</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 12 · B层 · Neural Rendering / 3DGS / NeRF · eess.IV</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Mehrdad Teratani, Toshiaki Fujii</div>
+  <span class="score">评分 12/10</span>
+  <div class="tags"><span class="tag">3DGS 压缩</span><span class="tag">率失真优化</span><span class="tag">重要性分层</span><span class="tag">后训练量化</span><span class="tag">动态规划</span><span class="tag">张量编码</span><span class="tag">MPEG G-PCC</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>面向已训练 3DGS 的后训练压缩：按渲染贡献分层，层内属性组为编码单元，离线校准集上逐候选量化级别实测码率与渲染误差，再用动态规划在加性误差模型下按预算分配剪枝/位置精度/属性量化；分配表跨场景复用，最后用层内变换 + ISO/IEC 15938-17 张量编码器。13 场景：22.2 MB @ PSNR 损失 0.2 dB vs MPEG G-PCC v4.0-rc1 3…</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">本文提出 MERIT-GS（measured rate allocation over importance tiers），一种无需任何训练或微调、压缩已训练 3D 高斯泼溅（3DGS）模型并返回标准渲染器可用模型的编解码器。其核心有三点：第一，每个候选量化级别的码率与渲染误差都在校准集上单独实测（离线编码并用该级别渲染），而非用解析模型预测；第二，按高斯对渲染视图的贡献排序并划分重要性层，每层中每个属性组构成一个…</p><p class="lang lang-en lang-block" data-lang="en">We present MERIT-GS (measured rate allocation over importance tiers), a codec that compresses a trained 3D Gaussian splatting (3DGS) model without any training or fine-tuning and returns a model for the standa…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.42563">abs</a><a href="https://arxiv.org/pdf/2612.42563">PDF</a></div>
+</article>
+<article class="card">
+  <a class="thumb placeholder" href="https://arxiv.org/abs/2612.42598">论文预览</a>
+  <h3><a href="https://arxiv.org/abs/2612.42598"><span class="lang lang-zh lang-inline" data-lang="zh">面向辐射场高效渲染的网格与高斯混合表示</span><span class="lang lang-en lang-inline" data-lang="en">Hybrid Mesh and Gaussian Representations for Efficient Rendering of Radiance Fields</span></a></h3>
+  <div class="meta">新论文 · 日期 2026-12-29 · score 10 · B层 · Neural Rendering / 3DGS / NeRF · cs.GR, cs.CV</div>
+  <div class="meta">内容级别：简报式摘要</div>
+  <div class="meta">作者：Victor Rong, Nicholas Milef, Yang Zhou, Frank Yang, Sanchit Garg, Dario Seyb, Todd Keeler, Carl Marshall</div>
+  <span class="score">评分 10/10</span>
+  <div class="tags"><span class="tag">混合表示</span><span class="tag">纹理网格</span><span class="tag">高斯泼溅</span><span class="tag">可微遮挡</span><span class="tag">新视角合成</span><span class="tag">实时渲染</span></div>
+  <p class="insight"><strong>一句话工作总结：</strong>混合表示 = 纹理网格（不透明表面）+ 高斯 splat（体积/薄几何/难网格化区域）；通过联合优化让两者分工，并设计支持高斯—网格可微遮挡的混合渲染方程；在消费级硬件上渲染速度与现有 Gaussian splatting 相当，LPIPS 最多提升 0.1（摘要口径）。</p>
+  <div class="paper-copy"><p class="lang lang-zh lang-block" data-lang="zh">高斯泼溅通过每像素合成数百个重叠 splat 来重建 3D 场景，能在优化时提供梯度并取得高视觉保真度，但会造成高 overdraw；相比之下，艺术家制作的 3D 场景主要用带纹理网格建模不透明表面，可借助深度测试高效光栅化，然而网格光栅化的不连续性使其难以针对新视角合成迭代优化，也难以建模体积效果与薄几何。本文提出一种混合表示：尽可能用带纹理网格建模场景，再用高斯 splat 补充其余部分。核心是联合优化方案，鼓…</p><p class="lang lang-en lang-block" data-lang="en">Gaussian splatting is able to reconstruct 3D scenes by compositing hundreds of overlapping splats per pixel, providing gradient signal during optimization and enabling high visual fidelity but incurring high o…</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.42598">abs</a><a href="https://arxiv.org/pdf/2612.42598">PDF</a></div>
+</article></div>
+</section>
+<section class="section" id="repos">
+  <div class="section-head">
+    <h2>精选仓库/项目</h2>
+    <p class="muted repo-note">默认显示 8 个精选；S/A 领域、新仓库和高分仓库优先，可展开查看完整候选。</p>
+  </div>
+  <div class="repo-list"><div class="repo">
+  <div><strong><a href="https://github.com/jzx05/3R-Handbook">jzx05/3R-Handbook</a></strong><div>Automated research handbook for 3D geometric foundation models (3R), feed-forward reconstruction and SLAM — synced from All-3R-SLAM every 2h.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-29 · score 11 · S层 · Geometry Foundation Models / 3D Foundation Models</div><div class="meta">Topics：3d-reconstruction, awesome-list, computer-vision, dust3r, gluemap</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/ReviveCoding/slam-abc-reliability">ReviveCoding/slam-abc-reliability</a></strong><div>Research software for reliable RGB-D pose estimation: robust observation correction, uncertainty-aware pose updates, intervention policies, calibrated action selection, and reproducible evaluation.</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-29 · score 13 · A层 · Robust State Estimation / Uncertainty</div><div class="meta">Topics：benchmarking, bias-correction, computer-vision, model-calibration, opencv</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/jagennath-hari/RGBD-3DGS-SLAM">jagennath-hari/RGBD-3DGS-SLAM</a></strong><div>RGBD-3DGS-SLAM is a monocular SLAM system leveraging 3D Gaussian Splatting (3DGS) for accurate point cloud and visual odometry estimation. By integrating neural networks, it estimates depth and camera intrinsics from RGB images alone, with…</div></div>
+  <div><div class="meta">Python · ★ 115 · 更新 2026-12-29 · score 18 · B层 · Neural Rendering / 3DGS / NeRF</div><div class="meta">Topics：3d-reconstruction, 3dgs-slam, computer-vision, depth-estimation, guassian-splatting</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/3D-Vision-World/3D-FM-Reshape-SLAM">3D-Vision-World/3D-FM-Reshape-SLAM</a></strong><div>This is a list of relevant papers for 3D Geometric Foundation Models and Applications.</div></div>
+  <div><div class="meta">★ 306 · 更新 2026-12-29 · score 10</div><div class="meta">Topics：3d-geometric-foundation-models, dust3r, mast3r, slam, vggt</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/youcef-ach/fwl-metrology-risk">youcef-ach/fwl-metrology-risk</a></strong><div>FWL depth-absorption diagnostics, tolerance sign-reversal audit, scene-clustered Mondrian CRC, and sm_75 SDPA patch for feed-forward 3D foundation models (13 models / 9 labs).</div></div>
+  <div><div class="meta">Python · ★ 0 · 更新 2026-12-26 · score 8 · S层 · Geometry Foundation Models / 3D Foundation Models</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/TTAWDTT/Feedforward-Reconstruction">TTAWDTT/Feedforward-Reconstruction</a></strong><div>Feed-forward indoor 3D reconstruction with MapAnything, LiDAR-assisted geometry and 3D Gaussian Splatting</div></div>
+  <div><div class="meta">Python · ★ 2 · 更新 2026-12-29 · score 7 · B层 · Neural Rendering / 3DGS / NeRF</div></div>
+</div>
+<div class="repo">
+  <div><strong><a href="https://github.com/Ann327-122/Slammo">Ann327-122/Slammo</a></strong><div>Slammo is an SLM implemented using a custom algorithm (still in development) built for text generation and runs cheaply without a Neural Network, and without any typical pre-built architectures.</div></div>
+  <div><div class="meta">Python · ★ 1 · 更新 2026-12-29 · score 7</div><div class="meta">Topics：bespoke, language-mode, lm, machine-learnin, ml</div></div>
+</div></div>
+  
+</section>
+
+<footer>静态站点 · 每日自动生成</footer>
+</main>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
